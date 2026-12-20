@@ -107,7 +107,12 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 #stampView{width:46px;height:46px;object-fit:contain;border-radius:10px}#stampRow{display:flex;align-items:center;gap:8px}
 #photos:empty{display:none}#photos button{position:relative;overflow:hidden}#photos button:after{content:'×';background:#132e26ca;color:white;border-radius:50%;position:absolute;top:3px;right:3px;width:19px;height:19px;line-height:18px}
 @media(max-width:360px){#diary .chip{font-size:12px}#paperGrid .chip{gap:5px}#diary{padding:0 10px 16px}}
-</style>
+#cal{padding:6px 10px}.grid7{margin:2px 0;gap:1px}.grid7 button{min-height:34px;font-size:14px}.grid7 b{font-size:9px}#calNote{margin:1px 0}#prev,#forward{min-height:34px;padding:0 14px}#legend{line-height:1.4;font-size:11px}.monthJump{font-size:17px}
+#dayList{margin-top:10px}#dayList .task{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0}#dayList .task label{grid-column:1/-1}#dayList .task button{background:#eff5ec;min-height:33px}#mini button{flex:none;font-size:12px;padding:4px 7px;min-height:35px;background:#edf5e8}#mini label{overflow:hidden}
+#taskName,#resultHint{overflow-wrap:anywhere}#levels button,#presets button{font-size:13px;min-height:36px;padding:4px;flex:1}#levels,#presets{gap:4px}
+#percentDone{accent-color:#235c42;appearance:auto;padding:0}#setQuota{padding:2px 10px;min-height:34px;font-size:13px;color:#173d32;background:#e6f5d7;margin-top:6px}#setQuota:disabled{background:none;color:#dceddb}
+#help a{color:#216e54}#help a[href]{font-weight:bold;text-decoration:underline}#draftBtn{font-size:14px}#identity{margin-top:0!important}
+#records details{width:100%;margin:0;overflow-wrap:anywhere}#records p{margin:5px 0}#records li{display:block}#mini button{max-width:42%}</style>
 <header><b><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#16553e" d="M2 38Q6 32 6 20Q6 6 23 6Q34 6 39 1Q38 33 17 33L9 33L4 39Z"/><path fill="#ddff96" d="M10 30L16 15Q18 11 23 11H31L29 15H22Q20 15 19 19H28L26 23H17L14 30Z"/></svg>FocusLock</b><small id="date"></small></header>
 <p id="warning" role="alert"></p>
 <div id="notice" role="status" hidden></div>
@@ -116,14 +121,14 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 <div class="row"><b id="kind"></b><small id="now"></small></div>
 <div id="dial"><div><small id="label"></small><b id="clock"></b><strong role="status" id="status"></strong></div></div>
 <div class="row"><small id="used"></small><small id="session"></small></div>
-<p id="hint"></p><button id="go" disabled>加载中</button>
+<button id="setQuota">设置今日额度</button><p id="hint"></p><button id="go" disabled>加载中</button>
 </article>
 <section id="quick"><div class="row"><button data-page="tasks" id="quickTitle">今日待办　›</button><span id="flower" hidden>🌼</span><small id="count"></small><button id="plus" aria-label="添加今日计划">＋</button></div>
 <form id="quickForm" hidden><input id="idea" maxlength="100" required placeholder="想做的一件事" aria-label="今日待办"><button>添加</button></form>
 <ul id="mini"></ul><button id="more" data-page="tasks"></button></section>
 <div id="quote"><svg width="43" height="40" viewBox="0 0 44 40" aria-hidden="true"><path d="M5 39Q21 18 36 4" stroke="#617c4e" fill="none"/><path fill="#8fab6d" d="M12 30Q1 23 7 11Q17 18 12 30M16 25Q27 15 35 25Q25 32 16 25M21 19Q14 10 21 3Q28 9 21 19M28 12Q35 6 42 12Q38 19 28 12"/><circle cx="35" cy="5" r="4" fill="#e0bb65"/></svg><span id="words"></span></div>
 <button id="homeWrite" class="wide dark">写下今天　›</button><section style="margin-top:14px"><h2>今日安排</h2>
-<ul><li>工作日与补班日<b>120 分钟</b></li><li>周末及节假日<b>180 分钟</b></li><li>每日恢复 · 北京时间<b>08:00</b></li><li>夜间停用<b>22:30 – 次日 08:00</b></li><li>连续使用 60 分钟<b>休息 5 分钟</b></li></ul>
+<ul><li>工作日与补班日上限<b>120 分钟</b></li><li>周末及假日上限<b>180 分钟</b></li><li>今日选择<b id="todayLimit"></b></li><li>每日恢复 · 北京时间<b>08:00</b></li><li>夜间停用<b>22:30 – 次日 08:00</b></li><li>连续使用 60 分钟<b>休息 5 分钟</b></li></ul>
 <p>游戏、娱乐、购物共用一份额度。请手动开始和暂停，切换应用无需操作。网页无法识别或拦截其他 App，也不会限制电话和导航。</p>
 <details><summary>关闭网页后怎样计时？</summary><p>重新打开时按经过时间补算，到连续上限、额度用完或夜间开始时停止。休息不扣额度，暂停满 5 分钟清零连续时长。休息结束后需手动继续。</p><p>按北京时间 08:00 所在日期归档。内置中国大陆 2026、2027 年放假和补班安排，其他年份按周一至周五及周末计算。</p></details>
 </section></main>
@@ -145,6 +150,22 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 <button id="newPlan" class="wide dark">＋ 添加计划</button>
 <button id="writeDay" class="wide">写下这一天</button>
 </section></main>
+<dialog id="quotaDlg"><form class="stack" id="quotaForm">
+<div class="row"><h2>今日娱乐时间</h2><button type="button" id="dismissQuota">取消</button></div>
+<p id="qExplain"></p><div class="row" id="presets"></div>
+<label>自定分钟数<input type="number" inputmode="numeric" min="1" step="1" required id="quotaMin"></label>
+<small>确认后本周期不能更改。次日北京时间 08:00 可重新选择。确认不会自动开始计时。</small>
+<button class="dark">确认并锁定</button></form></dialog>
+<dialog id="review"><form class="stack" id="logTask">
+<div class="row"><h2>记录进度</h2><button id="cancelReview" type="button">取消</button></div>
+<strong id="taskName"></strong>
+<label>完成进度　<output id="pc"></output><input type="range" id="percentDone" min="0" max="100" step="1"></label>
+<div class="row" id="levels"></div>
+<label>给这次表现打分（可选）<select id="score"><option value="">暂不评分</option><option value="1">★　1 分</option><option value="2">★★　2 分</option><option value="3">★★★　3 分</option><option value="4">★★★★　4 分</option><option value="5">★★★★★　5 分</option></select></label>
+<label>已完成的部分<textarea rows="2" maxlength="240" id="worked" placeholder="例如，写完了摘要的前两段"></textarea></label>
+<label>还需继续的部分<textarea rows="2" maxlength="240" id="pending" placeholder="例如，核对数据并补充结论"></textarea></label>
+<small id="resultHint"></small>
+<button id="saveProgress" class="dark">保存记录</button></form></dialog>
 <dialog id="planner"><form id="add" class="stack">
 <div class="row"><h2 id="editTitle">添加计划</h2><button type="button" id="cancelPlan">取消</button></div>
 <label>计划内容<input id="entry" required maxlength="100" placeholder="例如，拍一张全家福"></label>
@@ -173,7 +194,7 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 <div id="stampRow"><input id="emoji" maxlength="16" aria-label="自定义表情" style="width:88px" placeholder="表情 ✎"><img hidden id="stampView" alt="心情图"><button id="stampPick" type="button" class="imagePick">＋ 自选表情图片</button><button id="noStamp" class="subtle" type="button" hidden>移除</button></div>
 <input type="file" id="stampFile" accept="image/*" hidden>
 <b>手账纸张</b><div class="pickGrid" id="paperGrid"></div>
-<textarea id="bodyText" rows="6" placeholder="今天有什么值得记下来？" aria-label="日记正文"></textarea>
+<button type="button" id="draftBtn">按计划生成日记 · 追加到正文</button><textarea id="bodyText" rows="6" placeholder="今天有什么值得记下来？" aria-label="日记正文"></textarea>
 <label>附上已完成的计划　<input id="include" type="checkbox" checked></label>
 <small id="snapshot"></small><button id="refreshFoot" type="button">重新读取当天已完成的任务</button>
 <input id="pic" type="file" accept="image/*" multiple hidden><button type="button" class="imagePick" id="addPic"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="M3 18l5-5 3 3 5-6 6 7"/></svg><span id="picCount">添加照片</span></button><div id="photos"></div><small id="picNote">照片会压缩后保存在本机，点击照片可移除。</small>
@@ -185,7 +206,7 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 <button id="make" class="wide">生成预览</button><p id="printStatus"></p>
 <div id="printActions" hidden><button id="pdf" class="wide dark">下载 PDF</button><button id="print" class="wide">打印</button></div>
 </section><div id="previewPages"></div></main>
-<main id="settings" hidden><h1>我的</h1>
+<main id="settings" hidden>
 <section id="identity"><button id="secret" aria-label="打开一封短笺"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#16553e" d="M2 38Q6 32 6 20Q6 6 23 6Q34 6 39 1Q38 33 17 33L9 33L4 39Z"/><path fill="#ddff96" d="M10 30L16 15Q18 11 23 11H31L29 15H22Q20 15 19 19H28L26 23H17L14 30Z"/></svg></button><div><b>FocusLock</b><small>自律有度，生活有迹。</small><small id="personal"></small></div></section>
 <section hidden id="letter"><button id="fold" aria-label="收起短笺">×</button><span id="note"></span></section>
 <section><button class="link" data-page="home">自律计划</button><button class="link" id="preview">预览夜间停用</button><button class="link" id="export">全部使用统计 · Excel</button></section>
@@ -193,12 +214,12 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 <details><summary>手账备份与恢复</summary><p>本机备份含日记、照片及自选表情图片，请妥善保管。恢复时保留已有日期。</p><button class="wide" id="backup">备份手账与照片 · JSON</button><button class="wide" id="restorePick">从文件恢复手账</button><input type="file" id="restore" accept=".json,application/json" hidden></details>
 <details><summary>数据与隐私</summary><p>清除浏览器数据前请先备份。使用统计表只包含数字及日期信息，不含日记或任务原文。</p><button id="rawData" class="wide">另存计时与计划原始数据</button></details></section>
 <section><button class="link" data-page="help">帮助与客服</button>
-<details><summary>关于 FocusLock</summary><p>5.1 · 网页版。手动记录娱乐时间，不监控或拦截其他应用。</p></details></section></main>
-<main id="help" hidden><button data-page="settings">‹ 返回设置</button><section style="margin-top:14px"><h2>帮助与客服</h2><ul><li>在线咨询<b>暂未开通</b></li><li>客服电话<b>待配置</b></li><li>在线时间<b>待配置</b></li></ul><h2>留言反馈</h2><p>可复制反馈内容自行发送，当前页面不会上传。</p><textarea rows="3" id="message" placeholder="请描述你遇到的问题"></textarea><button id="copy" class="wide dark">复制反馈</button></section>
+<details><summary>关于 FocusLock</summary><p>5.2 · 网页版。手动记录娱乐时间，不监控或拦截其他应用。</p></details></section></main>
+<main id="help" hidden><button data-page="settings">‹ 返回设置</button><section style="margin-top:14px"><h2>帮助与客服</h2><ul><li>微信人工客服<a id="wechat">待开通</a></li><li>客服电话<a href="tel:18658226609">18658226609</a></li><li>在线时间<b>待配置</b></li></ul><h2>留言反馈</h2><p>可复制反馈内容自行发送，当前页面不会上传。</p><textarea rows="3" id="message" placeholder="请描述你遇到的问题"></textarea><button id="copy" class="wide dark">复制反馈</button></section>
 <section><h2>常见问题</h2><details><summary>为什么还能打开其他 App？</summary><p>夜间停用仅限制网页计时。如需拦截，请在 iPhone 设置中配置屏幕时间。</p></details><details><summary>关闭页面还计时吗？</summary><p>重新打开后按经过时间补算，达到上限就停止，不会自动开启下一段。</p></details><details><summary>计划和额度何时更新？</summary><p>每天北京时间早上 08:00。凌晨仍显示上一天的计划。</p></details></section></main>
 <main id="stop" hidden><article><div id="scene"></div><h1 id="stopTitle"></h1><small id="until"></small><div id="remaining"></div><p id="gentle"></p><button class="wide" id="leave">返回今日</button></article>
 <section id="suggestion"><h2>今日待办</h2><p id="suggest"></p><button data-page="tasks" class="wide">查看计划</button></section><p>仅暂停 FocusLock 内的娱乐计时，其他应用不受影响。</p></main>
-<footer>自律有度，生活有迹。<br>FocusLock 5.1　·　北京时间　·　本机存储</footer>
+<footer>自律有度，生活有迹。<br>FocusLock 5.2　·　北京时间　·　本机存储</footer>
 <nav><button data-page="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>今日</button><button data-page="tasks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6L6 8L10 4M13 6H21M4 16L6 18L10 14M13 16H21"/></svg>计划</button><button data-page="journal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>手账</button><button data-page="report"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20V12M12 20V4M19 20V8"/></svg>统计</button><button data-page="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6H8M12 6H21M3 17H12M16 17H21M8 4H12V8H8ZM12 15H16V19H12Z"/></svg>我的</button></nav>
 <script>
 'use strict'
@@ -246,40 +267,57 @@ function init(t){
  }catch{db={s:fresh(t),history:{}};$('warning').textContent='旧数据无法读取，请先检查浏览器存储。'}
 }
 function sync(t){
+ db.tasks??={}
  let s=db.s
- advance(s,t)
- if(t>=s.start+D){db.history[iso(s.start)]=s;db.s=fresh(t)}
+ migrate(s);advance(s,t)
+ if(t>=s.start+D){db.history[iso(s.start)]=s;db.s=fresh(t);migrate(db.s)}
  return db.s
 }
 const pad=n=>String(n).padStart(2,'0'),clock=x=>{let a=Math.ceil(x/1000);return [Math.floor(a/3600),Math.floor(a/60)%60,a%60].map(pad).join(':')}
 const mins=x=>x>0&&x<M?'<1':String(Math.floor(x/M))
 let signature=''
 function stats(s){
- let sig=[range,s.start,mins(s.used),s.breaks,s.used===s.total].join()
+ let sig=[range,s.start,s.total,s.locked,mins(s.used),s.breaks,s.used===s.total,JSON.stringify(db.tasks)].join()
  if(sig===signature)return
  signature=sig
  let all={...db.history,[iso(s.start)]:s},sum=0,count=0,ok=0,ended=0
  $('bars').replaceChildren()
  for(let i=range-1;i>=0;i--){
  let k=iso(s.start-i*D),a=all[k],item=document.createElement('div')
- if(a){sum+=a.used;count++;if(i){ended++;if(a.used<a.total)ok++}}
+ if(a){sum+=a.used;count++;if(i&&a.locked!==false){ended++;if(a.used<a.total)ok++}}
  item.innerHTML=(a?mins(a.used).replace('<','&lt;'):'—')+'<em><span style="height:'+Math.min(100,(a?.used||0)/(180*M)*100)+'%"></span></em>'+k.slice(5).replace('-','/')
  $('bars').append(item)
  }
  $('summary').innerHTML='<b>累计 '+mins(sum).replace('<','&lt;')+' 分钟</b><small>日均 '+(sum/count/M).toFixed(1)+' 分钟 · 已结束周期未耗尽率 '+(ended?Math.round(100*ok/ended)+'%':'—')+'</small>'
- $('records').replaceChildren(...Object.keys(all).filter(k=>k>=iso(s.start-(range-1)*D)&&k<=iso(s.start)).sort().reverse().map(k=>{
- let a=all[k],li=document.createElement('li');li.textContent=k+'　'+mins(a.used)+' / '+a.total/M+' 分钟　休息 '+(a.breaks??'—')+' 次';return li
+ $('records').replaceChildren(...[...new Set([...Object.keys(all),...Object.keys(db.tasks).filter(k=>db.tasks[k].length)])].filter(k=>k>=iso(s.start-(range-1)*D)&&k<=iso(s.start)).sort().reverse().map(k=>{
+ let a=all[k],li=document.createElement('li');li.textContent=!a?k+'　无计时记录':a.locked===false?k+'　未选择额度':k+'　'+mins(a.used)+' / '+a.total/M+' 分钟　休息 '+(a.breaks??'—')+' 次'
+ let items=db.tasks[k]||[]
+ if(items.length){
+ const group=document.createElement('details'),head=document.createElement('summary')
+ head.textContent='计划 '+items.filter(t=>t.done).length+' / '+items.length+' 已完成 · 查看进度'
+ group.append(head)
+ for(let task of items){
+ let p=document.createElement('p')
+ p.textContent=task.text+'　'+summaryTask(task)+(task.worked?' · 已做：'+task.worked:'')+(task.left?' · 待续：'+task.left:'')
+ group.append(p)
+ }
+ li.append(group)
+ }
+ return li
  }))
 }
 function render(click=false){
  let t=Date.now(),s=sync(t),end=s.start+870*M,night=t>=end,empty=s.used>=s.total,rest=s.session>=H,back=t<s.last
  let blocked=night||empty||rest||back
- if(click&&!blocked){s.running=!s.running;s.last=t}
+ if(click&&!blocked&&s.locked){s.running=!s.running;s.last=t}
  save()
  let left=s.total-s.used,wait=night||empty?s.start+D-t:rest?s.last+R-t:0
  let bj=new Date(t+8*H)
  $('date').textContent=(bj.getUTCMonth()+1)+'月'+bj.getUTCDate()+'日 周'+'日一二三四五六'[bj.getUTCDay()]
- $('kind').textContent=s.name+' · '+s.total/M+' 分钟'
+ $('kind').textContent=s.name+(s.locked?' · ':' · 上限 ')+s.total/M+' 分钟'
+ $('todayLimit').textContent=s.locked?s.total/M+' 分钟 · 已锁定':'尚未选择'
+ $('setQuota').disabled=s.locked||blocked
+ $('setQuota').textContent=s.locked?'今日额度已锁定 · 08:00 更新':blocked?'08:00 可设定新额度':'设置今日娱乐时间'
  $('now').textContent='北京 '+bj.toISOString().slice(11,16)
  $('clock').textContent=clock(wait||left)
  $('label').textContent=night||empty?'距离额度恢复':rest?'休息剩余':'剩余娱乐时间'
@@ -333,7 +371,11 @@ function sprout(flower){
 }
 function finish(task,checked,k){
  const first=checked&&!task.cheered
- task.done=checked
+ if(checked&&task.left){review(task,k);return}
+ task.done=checked;task.auto=false
+ if(checked)task.percent=100
+ else if(task.percent===100)task.percent=0
+ if(task.uid||!checked)carry(task,k)
  if(checked)task.cheered=true
  const a=db.tasks[k],n=a.filter(x=>x.done).length,all=n===a.length
  const bloom=first&&all&&!db.blooms[k]
@@ -350,12 +392,13 @@ function quick(a,k){
  $('mini').replaceChildren(...a.slice(0,3).map(task=>{
  const row=document.createElement('li'),l=document.createElement('label'),b=document.createElement('input'),t=document.createElement('span')
  row.className='task';l.className=task.done?'done':'';b.type='checkbox';b.checked=task.done
- b.onchange=()=>finish(task,b.checked,k)
- t.textContent=task.text;t.title=task.text;l.append(b,t);row.append(l);return row
+ b.onchange=()=>toggleDone(task,k,b)
+ t.textContent=task.text;t.title=task.text;l.append(b,t);row.append(l)
+ const log=document.createElement('button');log.textContent=summaryTask(task)+' ›';log.onclick=()=>review(task,k);row.append(log);return row
  }))
  $('more').hidden=a.length>0&&a.length<=3
  $('more').textContent=a.length?'查看全部 '+a.length+' 条计划 ›':'还没有安排，写下第一件小事吧 ›'
- $('flower').hidden=!db.blooms[k]||!$('cheers').checked
+ $('flower').hidden=!db.blooms[k]||!$('cheers').checked||a.some(t=>!t.done)||!a.length
 }
 $('plus').onclick=()=>{let f=$('quickForm');f.hidden=!f.hidden;if(!f.hidden)$('idea').focus()}
 $('quickForm').onsubmit=e=>{
@@ -368,6 +411,7 @@ function mood(t,s,blocked){
  const hr=new Date(t+8*H).getUTCHours()
  const part=hr<8||hr>=22?3:hr<12?0:hr<18?1:2
  const quotes=[['慢慢来，今天也有自己的节奏。','先做一件小事，让今天有个好开头。','晨光正好，给自己一点从容。'],['看看窗外，也让眼睛休息一下。','忙了半天，记得给自己倒杯水。','按自己的步子走就很好。'],['晚风正好，出去散散步吧。','今天有哪些小事让你开心？','把一点时间留给喜欢的事。'],['夜深了，没做完的事明天再说。','放下手机，让眼睛歇一歇。','好好睡一觉，明天见。']]
+ if(page==='journal'&&$('hello').dataset.day!==iso(s.start))greet(iso(s.start))
  $('words').textContent=quotes[part][Math.floor(s.start/D)%3]
  $('hero').classList.toggle('evening',hr>=18||hr<8)
  $('hero').style.setProperty('--lime',!blocked&&s.total-s.used<=15*M?'#ffda79':'#d9ff8d')
@@ -383,17 +427,14 @@ function drawTasks(){
  let li=document.createElement('li'),label=document.createElement('label'),box=document.createElement('input')
  li.className='task';box.type='checkbox';box.checked=task.done;label.className=task.done?'done':''
  let txt=document.createElement('span');txt.textContent=task.text
- if(task.time||task.note){let sub=document.createElement('small');sub.textContent=[task.time,task.note].filter(Boolean).join(' · ');txt.append(sub)}
+ if(task.time||task.note||task.left||task.worked){let sub=document.createElement('small');sub.textContent=[task.time,task.note,task.worked?'已做：'+task.worked:'',task.left?'待续：'+task.left:''].filter(Boolean).join(' · ');txt.append(sub)}
  label.append(box,txt);li.append(label)
  function change(fn){fn();save();taskSig='';render()}
- box.onchange=()=>finish(task,box.checked,k)
+ box.onchange=()=>toggleDone(task,k,box)
  function btn(txt,fn){let b=document.createElement('button');b.textContent=txt;b.onclick=fn;li.append(b)}
+ btn('记录 '+summaryTask(task),()=>review(task,k))
  btn('编辑',()=>newPlan(k,task))
- if(!task.done&&k<=cycle)btn(k===cycle?'明天':'今天',()=>change(()=>{
- let dst=k===cycle?iso(db.s.start+D):cycle
- ;(db.tasks[dst]??=[]).push(...a.splice(i,1));toast('已移至 '+dst)
- }))
- btn('删除',()=>{if(confirm('删除这条待办？'))change(()=>a.splice(i,1))})
+ btn('删除',()=>{if(confirm('删除这条计划及尚未处理的自动续项？'))change(()=>{if(task.uid)carry(task,k,true);if(task.source){const parent=db.tasks[task.from]?.find(x=>x.uid===task.source);if(parent){parent.skipCarry=true;delete parent.carriedTo}}a.splice(i,1)})})
  return li
  }))
 }
@@ -420,12 +461,17 @@ function updateUI(s,night,empty,rest,wait){
  }
  if(!priorPage())show('home')
  $('go').disabled=Date.now()<s.last
+ $('setQuota').hidden=!s.locked
+ if(state==='open'&&!s.locked){$('go').textContent='设置今日娱乐时间';$('label').textContent='今日可选上限';$('status').textContent='待选择'}
  if(state!=='open'&&!$('go').disabled)$('go').textContent='查看'+(night?'夜间停用':empty?'额度与待办':'休息倒计时')
  let dark=night||demo
  $('stopTitle').textContent=dark?'夜间停用':empty?'今天的娱乐时间用完了':'休息一下'
  $('until').textContent=demo?'预览 · 北京时间 08:00 恢复':dark||empty?'北京时间 08:00 恢复，还剩':'距离休息结束'
  $('remaining').textContent=demo?'09:30:00':clock(wait)
  $('gentle').textContent=dark?'今天辛苦了。没做完的事，明天再想也来得及。':empty?(first?'放下手机，挑一件小事，先做五分钟就好。':'今天的余下时间，留给你自己。'):'放松肩膀，看看远处。五分钟里，什么都不用赶。'
+ const turn=Math.floor(s.start/D)%3
+ if(turn===1)$('gentle').textContent=dark?'今天到这里就很好，晚安。':empty?'把接下来的时间留给自己。':'起身走两步，给眼睛放个小假。'
+ if(turn===2)$('gentle').textContent=dark?'把手头的事轻轻放下，明天见。':empty?'今天还想做哪件小事？':'喝口水，慢慢呼吸。'
  $('suggestion').hidden=!$('showTasks').checked||(!dark&&!empty)
  $('suggest').textContent=first?.text||(a.length?'今天的计划都完成了，好好休息吧。':'今天没有待办，安心休息吧。')
  $('leave').textContent=demo?'结束预览':'返回今日'
@@ -523,7 +569,9 @@ $('add').onsubmit=e=>{
  if(editing){
  const a=db.tasks[editing.k]||[],i=a.indexOf(editing.item)
  if(i<0)return alert('记录已刷新，请重新打开编辑。')
- a.splice(i,1)
+ if(t.uid&&editing.k!==k){carry(t,editing.k,true);delete t.carriedTo}
+ a.splice(i,1);t.auto=false
+ if(t.uid&&!t.done)carry(t,k)
  }
  for(const d of dates)(db.tasks[d]??=[]).push({...t})
  $('planner').close();save();render();selectDay(k);toast('已保存 '+dates.length+' 项计划')
@@ -572,7 +620,7 @@ $('find').oninput=archive
 async function bookDay(k){
  if(!validDate(k))return
  const ticket=++reading
- greet(k);$('jd').value=k;$('jdate').textContent=weekname(k)+' · '+description(k)
+ greet(cycle);$('jd').value=k;$('jdate').textContent=weekname(k)+' · '+description(k)
  $('read').textContent='读取中…';$('trash').hidden=true;$('write').disabled=true
  try{
  const entry=await tx(o=>o.get(k))
@@ -599,7 +647,7 @@ $('write').onclick=async()=>{
  draftKey=$('jd').value
  let a=await tx(o=>o.get(draftKey))
  $('stamp').textContent=draftKey+' · '+description(draftKey)
- $('subject').value=a?.title||'';$('bodyText').value=a?.body||''
+ $('subject').value=a?.title||'';$('bodyText').value=a?a.body:dailyDraft(draftKey)
  currentMood=a?.preset??(emotions[a?.mood]?a.mood:'')
  mark('feelingGrid',currentMood);$('moodText').value=a?.mood||''
  $('emoji').value=a?.emoji||'';moodPic=a?.moodPic||'';stampView();setPaper(a?.paper||'极简森林')
@@ -826,7 +874,7 @@ $('stampFile').onchange=async()=>{
 function lockPics(on){for(let k of ['saveEntry','cancelDiary','pic','stampFile','addPic','stampPick'])$(k).disabled=on}
 function greet(k){
  const lines=['留一句话，给以后翻到这一页的自己。','今天有没有一件小事，值得你多想一会儿？','写不出一整天，就从一个瞬间开始。','今天听到的哪句话，让你心里暖了一下？','不用写得漂亮，写下真实的感觉就好。','忙了一天，也可以只留下一张照片。','偶尔停一停，看看自己走过的路。']
- $('hello').textContent=lines[((Math.floor(+dt(k)/D)%lines.length)+lines.length)%lines.length]
+ $('hello').dataset.day=k; $('hello').textContent=lines[((Math.floor(+dt(k)/D)%lines.length)+lines.length)%lines.length]
 }
 function profile(){
  $('personal').textContent='记录了 '+library.length+' 天手账　·　完成 '+Object.values(db.tasks).reduce((n,a)=>n+a.filter(x=>x.done).length,0)+' 件事'
@@ -881,7 +929,7 @@ function reportRows(days){
  for(let k of Object.keys(all).sort()){
  if(!validDate(k)||k>cycle||days&&k<iso(+dt(cycle)-(days-1)*D))continue
  let r=all[k],tasks=db.tasks[k]||[]
- rows.push([k,weekname(k),r.total/M,r.used/M,(r.total-r.used)/M,r.used/r.total,r.breaks??'—',tasks.length,tasks.filter(t=>t.done).length])
+ rows.push([k,weekname(k),r.locked===false?'未选择':r.total/M,r.used/M,r.locked===false?'—':(r.total-r.used)/M,r.locked===false?'—':r.used/r.total,r.breaks??'—',tasks.length,tasks.filter(t=>t.done).length])
  }
  return rows
 }
@@ -891,12 +939,131 @@ function exportReport(days){
 $('download').onclick=()=>exportReport(range)
 $('export').onclick=()=>exportReport(0)
 
+const WX_URL=''
+if(/^https:\/\/work\.weixin\.qq\.com\/kfid\/[a-zA-Z0-9_-]+/.test(WX_URL)){
+ $('wechat').href=WX_URL;$('wechat').textContent='联系微信人工客服 ›'
+}
+const pct=t=>t.done?100:Math.min(99,t.percent||0)
+const nextDate=k=>iso(+dt(k)+D)
+function carry(t,k,remove=false){
+ if(!t.uid)t.uid=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
+ const dst=t.carriedTo||nextDate(k),list=db.tasks[dst]||[],i=list.findIndex(x=>x.source===t.uid),child=list[i]
+ if(child&&!child.auto)return
+ if(remove||t.done){
+ if(child)list.splice(i,1);delete t.carriedTo
+ return
+ }
+ t.carriedTo=dst;const update={text:t.text,note:t.left||t.note||'',time:'',done:false,percent:pct(t),source:t.uid,auto:true,from:k}
+ if(child)Object.assign(child,update)
+ else (db.tasks[dst]??=[]).push(update)
+}
+function migrate(s){
+ db.tasks??={}
+ if(!db.carriedDay){db.carriedDay=iso(s.start)}
+ const k=iso(s.start)
+ if(db.carriedDay<k){
+ const dates=Object.keys(db.tasks).filter(d=>d>=db.carriedDay&&d<k).sort()
+ for(const d of dates){
+ for(let t of db.tasks[d]){
+ if(t.done||t.carriedTo||t.skipCarry||t.uid&&db.tasks[nextDate(d)]?.some(x=>x.source===t.uid))continue
+ if(!t.uid)t.uid=d+'-'+Math.random().toString(36).slice(2)
+ t.carriedTo=k; if(!db.tasks[k]?.some(x=>x.source===t.uid))(db.tasks[k]??=[]).push({source:t.uid,from:d,auto:true,text:t.text,percent:pct(t),note:t.left||t.note||'',time:'',done:false})
+ }
+ }
+ db.carriedDay=k
+ }
+ if(s.locked==null){
+ s.locked=!!(s.used||s.running)
+ if(!s.locked)s.total=plan(s.start).total
+ }
+}
+let reviewing
+function review(t,k,complete=false){
+ reviewing={t,k}
+ $('taskName').textContent=k+' · '+t.text
+ $('score').value=t.score||''
+ $('percentDone').value=complete&&!t.left?100:pct(t)
+ $('worked').value=t.worked||''
+ $('pending').value=t.left||''
+ resultHint();$('review').showModal()
+}
+function resultHint(){
+ let n=+$('percentDone').value,has=!!$('pending').value.trim()
+ $('pc').textContent=n+'%'
+ $('resultHint').textContent=has&&n===100?'还有未完成内容，进度需低于 100%。':n===100?'保存后计为完成，尚未处理的自动续项会撤回。':'保留当天进度，并自动加入 '+nextDate(reviewing.k)+' 的计划。'
+ $('saveProgress').disabled=has&&n===100
+ $('saveProgress').textContent=n===100?'确认完成':'保存并顺延'
+}
+$('pending').oninput=()=>{resultHint()}
+$('percentDone').oninput=resultHint
+$('cancelReview').onclick=()=>$('review').close()
+function picker(id,values,suffix,fn){
+ $(id).replaceChildren(...values.map(v=>{let b=document.createElement('button');b.type='button';b.textContent=v+suffix;b.onclick=()=>fn(v);return b}))
+}
+picker('levels',[0,25,50,75,100],'%',v=>{$('percentDone').value=v;resultHint()})
+$('logTask').onsubmit=e=>{
+ e.preventDefault()
+ let {t,k}=reviewing,n=+$('percentDone').value,left=$('pending').value.trim()
+ if(n===100&&left)return
+ if(!db.tasks[k]?.includes(t))return alert('这条计划已经更新，请重新打开。')
+ Object.assign(t,{percent:n,left,worked:$('worked').value.trim(),score:$('score').value,auto:false})
+ $('review').close();finish(t,n===100,k)
+ if(n<100)toast('已保存 '+n+'% · 续项已加入 '+nextDate(k))
+}
+function toggleDone(t,k,box){
+ if(box.checked&&(t.left||t.percent>0)){box.checked=false;review(t,k,true);return}
+ finish(t,box.checked,k)
+}
+function summaryTask(t){
+ return pct(t)+'%'+(t.score?' · ★ '+t.score+'/5':'')+(t.from?' · 续自 '+t.from.slice(5):'')
+}
+function dailyDraft(k){
+ let list=db.tasks[k]||[],done=list.filter(t=>t.done),a=list.filter(t=>!t.done&&(t.percent||t.worked||t.left)),lines=[]
+ if(done.length)lines.push('今天完成了'+done.map(t=>'「'+t.text+'」').join('、')+'。')
+ done.filter(t=>t.worked).forEach(t=>lines.push(t.worked))
+ for(let t of a)lines.push('「'+t.text+'」完成了 '+pct(t)+'%。'+(t.worked?'已完成部分：'+t.worked+'。':'')+'接下来要做：'+(t.left||t.text)+'。')
+ return lines.join('\n')
+}
+$('draftBtn').onclick=()=>{
+ const text=dailyDraft(draftKey)
+ if(!text)return alert('这一天还没有完成的计划或进度记录。')
+ let box=$('bodyText')
+ if(!box.value.includes(text))box.value=box.value.trim()?box.value.trim()+'\n\n'+text:text
+ box.focus()
+}
+let qDay
+function openQuota(){
+ render()
+ let s=db.s
+ if(s.locked||mode!=='open')return
+ qDay=s.start
+ const max=plan(qDay).total/M
+ $('qExplain').textContent=iso(qDay)+' · '+s.name+' · 最多 '+max+' 分钟'
+ $('quotaMin').value=max;$('quotaMin').max=max
+ picker('presets',[15,30,60,90,max],'分',n=>$('quotaMin').value=n)
+ $('quotaDlg').showModal()
+}
+$('setQuota').onclick=openQuota
+$('dismissQuota').onclick=()=>$('quotaDlg').close()
+$('quotaForm').onsubmit=e=>{
+ e.preventDefault()
+ let n=+$('quotaMin').value
+ if(!Number.isInteger(n)||n<1||n*M>plan(qDay).total)return alert('请输入上限内的整数分钟。')
+ if(!confirm('确认选择 '+n+' 分钟？到下一次 08:00 前不能修改。'))return
+ reload()
+ if(db.s.start!==qDay||db.s.locked||mode!=='open'){$('quotaDlg').close();return toast('周期或额度已更新，请查看首页。')}
+ const old=db.s.total
+ db.s.locked=true;db.s.total=n*M;signature='';save()
+ if(JSON.stringify(db)!==stored){db.s.locked=false;db.s.total=old;return alert('存储失败，未锁定额度。请先允许网站存储。')}
+ $('quotaDlg').close();render();toast('今日额度已锁定为 '+n+' 分钟')
+}
+
 init(Date.now());render();boot()
-$('go').onclick=()=>{let running=db.s.running;render();if(mode!=="open"){show("stop");return}if(running===db.s.running)render(true)}
+$('go').onclick=()=>{let running=db.s.running;render();if(mode!=="open"){show("stop");return}if(!db.s.locked)return openQuota();if(running===db.s.running)render(true)}
 $('rawData').onclick=()=>{render();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='FocusLock-'+iso(db.s.start)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('clear').onclick=()=>{if(confirm('清空新版往期记录？当前周期不受影响。')){db.history={};signature='';render()}}
 setInterval(()=>render(),500)
-function reload(){if(stored&&localStorage.getItem(K)!==stored){init(Date.now());signature=''}render()}
+function reload(){try{if(stored&&localStorage.getItem(K)!==stored){init(Date.now());signature=''}}catch{}render()}
 onstorage=e=>{if(e.key===K)reload()}
 onpageshow=reload
 document.onvisibilitychange=()=>{if(!document.hidden)reload()}
