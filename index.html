@@ -2,7 +2,7 @@
 <html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f4f6ef">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png?v=51"><link rel="icon" href="icon-180.png?v=51">
 <title>FocusLock · 自律有度，生活有迹</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;background:#f4f6ef;color:#163e33;font:15px/1.6 system-ui,sans-serif;max-width:960px;padding:20px 16px 48px;font-variant-numeric:tabular-nums}
@@ -79,7 +79,35 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 #flower{font-size:14px}#garden{text-align:center}#garden strong{font-size:19px;display:block}#grove{font-size:24px;letter-spacing:2px}
 @page{size:A5 portrait;margin:0}
 @media print{body{padding:0!important;margin:0!important;background:white;max-width:none}body>*:not(#output),#output>*:not(#previewPages){display:none!important}#previewPages canvas{width:148mm;height:209.7mm;margin:0;box-shadow:none;break-inside:avoid;break-after:page}#previewPages canvas:last-child{break-after:auto}}
-.grid7 button.hasBook{text-decoration:underline;text-underline-offset:3px} #read{overflow-wrap:anywhere}dialog input[type=time],dialog input[type=date]{display:block;max-width:100%;min-width:0}#archive{max-height:380px;overflow:auto}#legend{line-height:1.8}</style>
+.grid7 button.hasBook{text-decoration:underline;text-underline-offset:3px} #read{overflow-wrap:anywhere}dialog input[type=time],dialog input[type=date]{display:block;max-width:100%;min-width:0}#archive{max-height:380px;overflow:auto}#legend{line-height:1.8}#settings section{border-radius:18px;padding:14px 18px;margin-top:14px}
+#settings .link,#settings summary{font-weight:550;font-size:15px;color:#173d32}
+#settings .link{padding:10px 0}
+#settings .link:last-child{border:0}
+#settings #identity{background:linear-gradient(115deg,#10392fec,#164c3db5),var(--moon) center/cover;color:#fff;display:flex;align-items:center;gap:14px;padding:22px}
+#identity button{background:#f3f8e9;padding:7px;border-radius:16px;display:flex}#identity b{font-size:21px}#identity small{display:block;color:#e2efdc}#settings li label{display:flex;width:100%;align-items:center;justify-content:space-between}
+#settings li{padding:10px 0}
+#settings input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:26px;background:#ccd5d0;border:none;border-radius:20px;position:relative}
+#settings input[type=checkbox]:after{content:'';position:absolute;background:white;border-radius:50%;width:20px;height:20px;left:3px;top:3px}
+#settings input:checked{background:#287855}#settings input:checked:after{left:21px}
+#settings summary{padding:10px 0}#settings details+details{border-top:1px solid #edf1ec}
+#hello,#letter{padding:18px;background:linear-gradient(115deg,#e2efda,#f5f4df);border:0;color:#274835;font:16px/1.75 'Songti SC',serif}
+#hello{margin-top:12px}#letter button{background:transparent;float:right;padding:3px;min-height:24px}
+#editor{background:#f8faf6;padding:0}#diary{padding:0 16px 22px;gap:11px}
+#diary>.row:first-child{position:sticky;top:0;background:#f8faf6;z-index:2;padding:10px 0;border-bottom:1px solid #dde8dd}
+#diary input,#diary textarea{background:white}
+#diary .pickGrid{display:grid;gap:7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#diary .chip{display:flex;gap:5px;align-items:center;justify-content:center;min-width:0;font-size:14px;background:white;padding:6px 3px;border:1px solid #dae5d9;font-weight:500}
+#diary .chip[aria-pressed=true]{border-color:#1c6848;box-shadow:inset 0 0 0 1px #1c6848;background:#edf7e8}
+#diary #paperGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#paperGrid .chip{justify-content:flex-start;gap:9px;padding:6px 7px;font-size:13px}
+#paperGrid svg{width:31px;height:41px;flex:none;border-radius:4px;box-shadow:0 1px 4px #102b2229}
+#feelingGrid span{font-size:21px}.subtle{background:none;color:#557060;font-weight:500;font-size:13px;min-height:32px;padding:3px}
+#diary .imagePick,#restorePick{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;background:#edf4eb;color:#246044;border:1px dashed #8eac96;border-radius:13px;font-weight:600}
+#diary .imagePick svg{width:24px}#diary #stampPick{padding:6px;font-size:13px;flex:1}
+#stampView{width:46px;height:46px;object-fit:contain;border-radius:10px}#stampRow{display:flex;align-items:center;gap:8px}
+#photos:empty{display:none}#photos button{position:relative;overflow:hidden}#photos button:after{content:'×';background:#132e26ca;color:white;border-radius:50%;position:absolute;top:3px;right:3px;width:19px;height:19px;line-height:18px}
+@media(max-width:360px){#diary .chip{font-size:12px}#paperGrid .chip{gap:5px}#diary{padding:0 10px 16px}}
+</style>
 <header><b><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#16553e" d="M2 38Q6 32 6 20Q6 6 23 6Q34 6 39 1Q38 33 17 33L9 33L4 39Z"/><path fill="#ddff96" d="M10 30L16 15Q18 11 23 11H31L29 15H22Q20 15 19 19H28L26 23H17L14 30Z"/></svg>FocusLock</b><small id="date"></small></header>
 <p id="warning" role="alert"></p>
 <div id="notice" role="status" hidden></div>
@@ -101,8 +129,8 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 </section></main>
 <main id="report" hidden><h1>使用统计</h1><div id="barline"><button class="active" id="week">近 7 天</button><button id="month">近 30 天</button></div><section><div class="row"><h2>娱乐时间</h2><small>使用分钟数 · 深绿为当前周期</small></div>
 <div id="bars"></div><div class="row" id="summary"></div>
-<details><summary>每日记录与休息次数</summary><ul id="records"></ul><p>仅统计有记录的周期，含当前周期。横线表示无记录。旧版未记录的休息次数以横线标注。</p>
-<div class="row"><button id="download">导出 JSON</button><button id="clear">清空往期记录</button></div></details></section>
+<button class="wide dark" id="download">导出近 7 天统计 · Excel</button><details><summary>每日记录与休息次数</summary><ul id="records"></ul><p>仅统计有记录的周期，含当前周期。横线表示无记录。旧版未记录的休息次数以横线标注。</p>
+<div class="row"><button id="clear">清空往期记录</button></div></details></section>
 </main>
 <main id="tasks" hidden>
 <div class="row"><h1>计划日历</h1><button id="today">今天</button></div>
@@ -130,7 +158,7 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 <button class="dark">保存计划</button></form></dialog>
 <main id="journal" hidden>
 <div class="row"><h1>成长手账</h1><button id="journalToday">今天</button></div>
-<section><label>选择日期<input type="date" id="jd" min="1901-01-01" max="2099-12-31"></label><p id="jdate"></p>
+<section id="hello"></section><section><label>选择日期<input type="date" id="jd" min="1901-01-01" max="2099-12-31"></label><p id="jdate"></p>
 <div id="read"></div><button class="wide dark" id="write">写日记</button>
 <button id="trash" class="wide" hidden>删除这篇手账</button></section>
 <section><div class="row"><h2>往日记录</h2><button id="printOpen">导出与打印</button></div><input id="find" placeholder="搜索标题、正文或日期" aria-label="搜索手账"><div id="archive"></div></section>
@@ -139,13 +167,16 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 <div class="row"><h2>写日记</h2><button type="button" id="cancelDiary">取消</button></div>
 <small id="stamp"></small>
 <input id="subject" maxlength="38" aria-label="标题" placeholder="给这一天起个名字">
-<div class="cols"><label>心情<select id="feel"><option value="">不记录</option><option>平静</option><option>开心</option><option>期待</option><option>疲惫</option><option>低落</option><option>感动</option></select></label>
-<label>纸张<select id="paper"><option>极简森林</option><option>极简白纸</option><option>复古纸张</option><option>水彩森林</option><option>春日花园</option><option>星月夜</option></select></label></div>
+<div class="row"><b>此刻心情</b><button type="button" id="noMood" class="subtle">清除心情</button></div>
+<div id="feelingGrid" class="pickGrid"></div>
+<input id="moodText" placeholder="也可以自己写，比如「紧张又有点期待」" aria-label="心情描述" maxlength="60">
+<div id="stampRow"><input id="emoji" maxlength="16" aria-label="自定义表情" style="width:88px" placeholder="表情 ✎"><img hidden id="stampView" alt="心情图"><button id="stampPick" type="button" class="imagePick">＋ 自选表情图片</button><button id="noStamp" class="subtle" type="button" hidden>移除</button></div>
+<input type="file" id="stampFile" accept="image/*" hidden>
+<b>手账纸张</b><div class="pickGrid" id="paperGrid"></div>
 <textarea id="bodyText" rows="6" placeholder="今天有什么值得记下来？" aria-label="日记正文"></textarea>
 <label>附上已完成的计划　<input id="include" type="checkbox" checked></label>
 <small id="snapshot"></small><button id="refreshFoot" type="button">重新读取当天已完成的任务</button>
-<label>添加照片（最多 4 张）<input id="pic" type="file" accept="image/*" multiple></label>
-<div id="photos"></div><small id="picNote">照片会压缩后保存在本机，点击照片可移除。</small>
+<input id="pic" type="file" accept="image/*" multiple hidden><button type="button" class="imagePick" id="addPic"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="2"/><path d="M3 18l5-5 3 3 5-6 6 7"/></svg><span id="picCount">添加照片</span></button><div id="photos"></div><small id="picNote">照片会压缩后保存在本机，点击照片可移除。</small>
 <button id="saveEntry" class="dark">保存手账</button></form></dialog>
 <main id="output" hidden>
 <div class="row"><h1>打印预览</h1><button data-page="journal">返回手账</button></div>
@@ -154,19 +185,20 @@ dialog{width:min(94%,500px);border:0;padding:19px;color:inherit;border-radius:22
 <button id="make" class="wide">生成预览</button><p id="printStatus"></p>
 <div id="printActions" hidden><button id="pdf" class="wide dark">下载 PDF</button><button id="print" class="wide">打印</button></div>
 </section><div id="previewPages"></div></main>
-<main id="settings" hidden><h1>我的</h1><section id="garden"><h2>自律花园</h2><div id="grove"></div><strong id="harvest"></strong><p>每完成一件事得一片叶子，完成全天计划得一朵花，连续七天开花长出一棵树。删除任务会移除对应叶片。</p></section>
-<section><h2>手账备份</h2><p>照片和日记仅保存在当前浏览器。清除网站数据前请下载备份，文件包含私人文字和照片，请妥善保存。</p><button class="wide" id="backup">导出手账与照片</button><details><summary>从备份导入手账</summary><input type="file" id="restore" accept=".json,application/json"></details></section>
-<section class="soft"><button class="link" data-page="home">自律计划 · 查看今日安排</button><p>工作日 120 分钟，周末及假日 180 分钟</p></section>
-<section><h2>页面提醒</h2><ul><li><label>完成鼓励　<input id="cheers" type="checkbox"></label></li><li><label>休息提醒　<input id="restNote" type="checkbox"></label></li><li><label>夜间提醒　<input id="nightNote" type="checkbox"></label></li><li><label>显示待办建议　<input id="showTasks" type="checkbox"></label></li></ul>
-<p>只在网页打开时提示。关闭提醒不会解除计时限制。</p><button class="wide" id="preview">预览夜间停用页面</button></section>
-<section><button class="link" id="export">导出计时与计划</button><button class="link" data-page="help">帮助与客服</button>
-<details><summary>数据与隐私</summary><p>数据仅存在本浏览器，清除网站数据可能导致丢失。导出文件包含待办文字，请妥善保管。清空往期计时记录不会删除计划。</p></details>
-<details><summary>关于 FocusLock</summary><p>4.0 · 网页版。手动记录娱乐时间，不监控或拦截其他应用。</p></details></section></main>
+<main id="settings" hidden><h1>我的</h1>
+<section id="identity"><button id="secret" aria-label="打开一封短笺"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path fill="#16553e" d="M2 38Q6 32 6 20Q6 6 23 6Q34 6 39 1Q38 33 17 33L9 33L4 39Z"/><path fill="#ddff96" d="M10 30L16 15Q18 11 23 11H31L29 15H22Q20 15 19 19H28L26 23H17L14 30Z"/></svg></button><div><b>FocusLock</b><small>自律有度，生活有迹。</small><small id="personal"></small></div></section>
+<section hidden id="letter"><button id="fold" aria-label="收起短笺">×</button><span id="note"></span></section>
+<section><button class="link" data-page="home">自律计划</button><button class="link" id="preview">预览夜间停用</button><button class="link" id="export">全部使用统计 · Excel</button></section>
+<section><details><summary>提醒与鼓励</summary><ul><li><label>完成鼓励<input id="cheers" type="checkbox"></label></li><li><label>休息提醒<input id="restNote" type="checkbox"></label></li><li><label>夜间提醒<input id="nightNote" type="checkbox"></label></li><li><label>显示待办建议<input id="showTasks" type="checkbox"></label></li></ul><p>只在网页打开时提示，关闭提醒不会解除计时限制。</p></details>
+<details><summary>手账备份与恢复</summary><p>本机备份含日记、照片及自选表情图片，请妥善保管。恢复时保留已有日期。</p><button class="wide" id="backup">备份手账与照片 · JSON</button><button class="wide" id="restorePick">从文件恢复手账</button><input type="file" id="restore" accept=".json,application/json" hidden></details>
+<details><summary>数据与隐私</summary><p>清除浏览器数据前请先备份。使用统计表只包含数字及日期信息，不含日记或任务原文。</p><button id="rawData" class="wide">另存计时与计划原始数据</button></details></section>
+<section><button class="link" data-page="help">帮助与客服</button>
+<details><summary>关于 FocusLock</summary><p>5.1 · 网页版。手动记录娱乐时间，不监控或拦截其他应用。</p></details></section></main>
 <main id="help" hidden><button data-page="settings">‹ 返回设置</button><section style="margin-top:14px"><h2>帮助与客服</h2><ul><li>在线咨询<b>暂未开通</b></li><li>客服电话<b>待配置</b></li><li>在线时间<b>待配置</b></li></ul><h2>留言反馈</h2><p>可复制反馈内容自行发送，当前页面不会上传。</p><textarea rows="3" id="message" placeholder="请描述你遇到的问题"></textarea><button id="copy" class="wide dark">复制反馈</button></section>
 <section><h2>常见问题</h2><details><summary>为什么还能打开其他 App？</summary><p>夜间停用仅限制网页计时。如需拦截，请在 iPhone 设置中配置屏幕时间。</p></details><details><summary>关闭页面还计时吗？</summary><p>重新打开后按经过时间补算，达到上限就停止，不会自动开启下一段。</p></details><details><summary>计划和额度何时更新？</summary><p>每天北京时间早上 08:00。凌晨仍显示上一天的计划。</p></details></section></main>
 <main id="stop" hidden><article><div id="scene"></div><h1 id="stopTitle"></h1><small id="until"></small><div id="remaining"></div><p id="gentle"></p><button class="wide" id="leave">返回今日</button></article>
 <section id="suggestion"><h2>今日待办</h2><p id="suggest"></p><button data-page="tasks" class="wide">查看计划</button></section><p>仅暂停 FocusLock 内的娱乐计时，其他应用不受影响。</p></main>
-<footer>自律有度，生活有迹。<br>FocusLock 5.0　·　北京时间　·　本机存储</footer>
+<footer>自律有度，生活有迹。<br>FocusLock 5.1　·　北京时间　·　本机存储</footer>
 <nav><button data-page="home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10L12 3L21 10V21H15V14H9V21H3Z"/></svg>今日</button><button data-page="tasks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 6L6 8L10 4M13 6H21M4 16L6 18L10 14M13 16H21"/></svg>计划</button><button data-page="journal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>手账</button><button data-page="report"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 20V12M12 20V4M19 20V8"/></svg>统计</button><button data-page="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6H8M12 6H21M3 17H12M16 17H21M8 4H12V8H8ZM12 15H16V19H12Z"/></svg>我的</button></nav>
 <script>
 'use strict'
@@ -269,7 +301,7 @@ function toast(msg){
 function show(name){
  if(page==='output'&&name!=='output')invalidate()
  page=name
- if(name==='settings')garden()
+ if(name==='settings')profile()
  if(name==='journal')bookDay($('jd').value||cycle)
  if(name==='tasks')selectDay($('when').value||cycle)
  if(name!=='stop')demo=false
@@ -282,11 +314,11 @@ document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{
  show(b.dataset.page)
 })
 function spanDays(n){
- range=n;$('week').classList.toggle('active',n===7);$('month').classList.toggle('active',n===30)
+ range=n;$('download').textContent='导出近 '+n+' 天统计 · Excel';$('week').classList.toggle('active',n===7);$('month').classList.toggle('active',n===30)
  $('bars').classList.toggle('long',n===30);stats(db.s);$('bars').scrollLeft=$('bars').scrollWidth
 }
 $('week').onclick=()=>spanDays(7);$('month').onclick=()=>spanDays(30)
-$('export').onclick=()=>$('download').click()
+
 $('copy').onclick=async()=>{
  const v=$('message').value.trim();if(!v)return toast('先写下你的反馈吧')
  try{await navigator.clipboard.writeText(v);toast('已复制，尚未发送')}catch{$('message').select();toast('请长按选中文字并复制')}
@@ -496,14 +528,6 @@ $('add').onsubmit=e=>{
  for(const d of dates)(db.tasks[d]??=[]).push({...t})
  $('planner').close();save();render();selectDay(k);toast('已保存 '+dates.length+' 项计划')
 }
-function garden(){
- let leaves=0,trees=0,last=0,run=0
- for(let a of Object.values(db.tasks))leaves+=a.filter(t=>t.cheered).length
- let flowers=Object.keys(db.blooms).sort()
- for(let k of flowers){let time=+dt(k);run=time-last===D?run+1:1;if(run%7===0)trees++;last=time}
- $('harvest').textContent='叶片 '+leaves+'　花朵 '+flowers.length+'　小树 '+trees
- $('grove').textContent='🌳'.repeat(Math.min(5,trees))+'🌼'.repeat(Math.min(6,flowers.length))+'🌱'.repeat(Math.min(3,leaves))||'从一件小事开始'
-}
 let store5,library=[],draftPics=[],reading=0,busyPic=false
 const validDate=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&!isNaN(+dt(k))&&iso(+dt(k))===k
 function tx(op,write=false){
@@ -516,7 +540,7 @@ function tx(op,write=false){
 }
 async function refreshBook(){
  library=(await tx(o=>o.getAllKeys())).reverse()
- if(page==='tasks')drawTasks()
+ if(page==='tasks')drawTasks();if(page==='settings')profile()
  archive()
 }
 async function boot(){
@@ -536,7 +560,7 @@ async function archive(){
  for(let k of library){
  if(q!==$('find').value.trim())return
  const x=await tx(o=>o.get(k))
- if(x&&[x.k,x.title,x.body].join(' ').includes(q))keys.push(k)
+ if(x&&[x.k,x.title,x.body,x.mood,x.emoji].join(' ').includes(q))keys.push(k)
  }}
  if(q!==$('find').value.trim())return
  $('archive').replaceChildren(...keys.map(k=>{
@@ -548,7 +572,7 @@ $('find').oninput=archive
 async function bookDay(k){
  if(!validDate(k))return
  const ticket=++reading
- $('jd').value=k;$('jdate').textContent=weekname(k)+' · '+description(k)
+ greet(k);$('jd').value=k;$('jdate').textContent=weekname(k)+' · '+description(k)
  $('read').textContent='读取中…';$('trash').hidden=true;$('write').disabled=true
  try{
  const entry=await tx(o=>o.get(k))
@@ -576,7 +600,9 @@ $('write').onclick=async()=>{
  let a=await tx(o=>o.get(draftKey))
  $('stamp').textContent=draftKey+' · '+description(draftKey)
  $('subject').value=a?.title||'';$('bodyText').value=a?.body||''
- $('feel').value=a?.mood||'';$('paper').value=a?.paper||'极简森林'
+ currentMood=a?.preset??(emotions[a?.mood]?a.mood:'')
+ mark('feelingGrid',currentMood);$('moodText').value=a?.mood||''
+ $('emoji').value=a?.emoji||'';moodPic=a?.moodPic||'';stampView();setPaper(a?.paper||'极简森林')
  $('include').checked=a?.include??true
  foot=a?.tasks??doneAt(draftKey);showFoot()
  draftPics=a?.pics||[];$('pic').value='';photoList();$('editor').showModal()
@@ -587,6 +613,7 @@ $('refreshFoot').onclick=()=>{foot=doneAt(draftKey);showFoot()}
 $('cancelDiary').onclick=()=>{if(confirm('放弃本次未保存的修改？'))$('editor').close()}
 $('editor').oncancel=e=>{if(busyPic||!confirm('放弃本次修改？'))e.preventDefault()}
 function photoList(){
+ $('picCount').textContent='添加照片　'+draftPics.length+' / 4';$('addPic').hidden=draftPics.length===4
  $('photos').replaceChildren(...draftPics.map((url,i)=>{
  let b=document.createElement('button'),img=new Image();img.src=url;img.alt='移除照片 '+(i+1);b.type='button';b.append(img)
  b.onclick=()=>{if(!busyPic&&confirm('移除这张照片？')){draftPics.splice(i,1);photoList()}}
@@ -599,7 +626,7 @@ function loadPhoto(url){
 $('pic').onchange=async()=>{
  let files=Array.from($('pic').files)
  if(files.length+draftPics.length>4){$('pic').value='';return alert('每页最多 4 张照片。')}
- busyPic=$('saveEntry').disabled=$('cancelDiary').disabled=$('pic').disabled=true
+ busyPic=true;lockPics(true)
  try{
  for(let file of files){
  let url=URL.createObjectURL(file)
@@ -610,15 +637,15 @@ $('pic').onchange=async()=>{
  draftPics.push(c.toDataURL('image/jpeg',.84));photoList()
  }finally{URL.revokeObjectURL(url)}
  }
- }catch(e){alert(e.message)}finally{busyPic=$('saveEntry').disabled=$('cancelDiary').disabled=$('pic').disabled=false;$('pic').value=''}
+ }catch(e){alert(e.message)}finally{busyPic=false;lockPics(false);$('pic').value=''}
 }
 $('diary').onsubmit=async e=>{
  e.preventDefault()
  if(busyPic)return
- let a={k:draftKey,title:$('subject').value.trim(),body:$('bodyText').value.trim(),mood:$('feel').value,paper:$('paper').value,tasks:foot,include:$('include').checked,pics:draftPics}
- if(!a.title&&!a.body&&!a.pics.length&&!(a.include&&a.tasks.length))return alert('请先写点文字、添加照片或选取足迹。')
+ let a={k:draftKey,title:$('subject').value.trim(),body:$('bodyText').value.trim(),mood:$('moodText').value.trim(),preset:currentMood,emoji:$('emoji').value.trim(),moodPic,paper:paperChoice,tasks:foot,include:$('include').checked,pics:draftPics}
+ if(!a.mood&&!a.preset&&!a.emoji&&!a.moodPic&&!a.title&&!a.body&&!a.pics.length&&!(a.include&&a.tasks.length))return alert('请先写点文字、添加照片或选取足迹。')
  $('saveEntry').disabled=true
- try{await tx(o=>o.put(a),true);$('editor').close();await refreshBook();await bookDay(a.k);toast('已保存到本机')}
+ try{await tx(o=>o.put(a),true);$('editor').close();await refreshBook();await bookDay(a.k);toast('已保存到本机');surprise()}
  catch(err){alert(err.message)}finally{$('saveEntry').disabled=false}
 }
 function downloadBlob(blob,name){
@@ -631,7 +658,7 @@ $('backup').onclick=async()=>{
 $('restore').onchange=async()=>{
  try{
  let data=JSON.parse(await $('restore').files[0].text())
- if(data.version!==5||!Array.isArray(data.entries)||!data.entries.every(a=>validDate(a.k)&&[a.title,a.body,a.paper,a.mood,...a.tasks].every(x=>typeof x==='string')&&Array.isArray(a.pics)&&a.pics.length<=4&&a.pics.every(x=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x))))throw Error('请选择 5.0 手账备份文件')
+ if(data.version!==5||!Array.isArray(data.entries)||!data.entries.every(a=>validDate(a.k)&&(!a.moodPic||typeof a.moodPic==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.moodPic))&&typeof (a.emoji||'')==='string'&&typeof (a.preset||'')==='string'&&Object.prototype.hasOwnProperty.call(palette,a.paper)&&[a.title,a.body,a.paper,a.mood,...a.tasks].every(x=>typeof x==='string')&&Array.isArray(a.pics)&&a.pics.length<=4&&a.pics.every(x=>/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x))))throw Error('请选择有效的手账备份文件')
  let rows=data.entries.filter(a=>!library.includes(a.k))
  if(!rows.length)return alert('没有新手账，已有日期不会覆盖。')
  if(!confirm('导入 '+rows.length+' 篇手账？同日期的已有记录会保留。'))return
@@ -646,9 +673,22 @@ async function paint(a,images,scale=.5){
  g.fillStyle=bg;g.fillRect(0,0,1480,2100)
  function text(v,x,y,size,bold=false){g.font=(bold?'bold ':'')+size+'px system-ui,sans-serif';g.fillStyle=ink;g.fillText(v,x,y,1280)}
  function line(y){g.strokeStyle=accent;g.globalAlpha=.42;g.lineWidth=2;g.beginPath();g.moveTo(100,y);g.lineTo(1380,y);g.stroke();g.globalAlpha=1}
- text('FocusLock',100,108,40,true);line(143)
+ if(typeof Path2D!=='undefined'){
+ g.save();g.translate(97,55);g.scale(1.65,1.65);g.fillStyle=a.paper==='星月夜'?'#ddff96':'#16553e';g.fill(new Path2D('M2 38Q6 32 6 20Q6 6 23 6Q34 6 39 1Q38 33 17 33L9 33L4 39Z'));g.fillStyle=a.paper==='星月夜'?'#16553e':'#ddff96';g.fill(new Path2D('M10 30L16 15Q18 11 23 11H31L29 15H22Q20 15 19 19H28L26 23H17L14 30Z'));g.restore()}
+ text('FocusLock',178,104,40,true);line(143)
  text(a.k.replaceAll('-','.')+'  '+weekname(a.k),100,238,68,true)
- text(description(a.k)+(a.mood?'   /   '+a.mood:''),100,305,36)
+ text(description(a.k),100,305,36)
+ const face=a.emoji||(Object.prototype.hasOwnProperty.call(emotions,a.preset??a.mood)?emotions[a.preset??a.mood]:'')
+ if(a.moodPic&&images||face||a.mood){
+ let x=100
+ if(a.moodPic&&images){
+ const icon=await loadPhoto(a.moodPic),ratio=86/Math.max(icon.width,icon.height)
+ g.drawImage(icon,x,y,ratio*icon.width,ratio*icon.height);x+=110
+ }else if(face){g.font='49px system-ui,sans-serif';g.fillStyle=ink;g.fillText(face,x,y+53,400);x+=Math.min(400,g.measureText(face).width)+20}
+ let str='';g.font='36px system-ui,sans-serif'
+ for(let ch of (a.mood||'')){if(g.measureText(str+ch).width>1370-x){text(str,x,y+50,36);str='';y+=52}str+=ch}
+ text(str,x,y+50,36);y+=104
+ }
  const pics=images?a.pics:[]
  if(pics.length){
  let cols=pics.length===1?1:2,rows=Math.ceil(pics.length/cols),w=(1280-22*(cols-1))/cols,h=rows===1?515:300
@@ -741,9 +781,119 @@ $('pdf').onclick=async()=>{
 }
 $('print').onclick=()=>window.print()
 
+const emotions={'平静':'😌','开心':'😊','期待':'🤩','疲惫':'🥱','低落':'😔','感动':'🥹'}
+let moodPic='',currentMood='',paperChoice=''
+function chip(group,key,html,fn){
+ let b=document.createElement('button');b.type='button';b.className='chip';b.innerHTML=html;b.dataset.value=key;b.onclick=fn;$(group).append(b)
+}
+function mark(group,v){for(let b of $(group).children)b.setAttribute('aria-pressed',String(b.dataset.value===v))}
+function moodPick(v){
+ currentMood=v;mark('feelingGrid',v)
+ $('moodText').value=v
+}
+function setPaper(v){paperChoice=v;mark('paperGrid',v)}
+for(const [name,face] of Object.entries(emotions))chip('feelingGrid',name,'<span>'+face+'</span>'+name,()=>{
+ moodPic='';$('emoji').value='';stampView();moodPick(name)
+})
+for(const [n,[bg,ink,accent]] of Object.entries(palette)){
+ let swatch='<svg viewBox="0 0 36 48" aria-hidden="true"><rect width="36" height="48" fill="'+bg+'"/><path d="M5 7H19" stroke="'+ink+'" stroke-width="2"/><path d="M5 13H31M5 18H31M5 23H24" stroke="'+accent+'" opacity=".6"/>'
+ if(n!=='极简白纸')swatch+='<path fill="'+accent+'" opacity=".4" d="M0 37Q9 28 18 37T36 34V48H0Z"/><path fill="'+accent+'" opacity=".7" d="M0 44Q9 37 18 42T36 39V48H0Z"/>'
+ chip('paperGrid',n,swatch+'</svg>'+n,()=>setPaper(n))
+}
+function stampView(){
+ $('stampView').hidden=$('noStamp').hidden=!moodPic
+ if(moodPic)$('stampView').src=moodPic
+ $('stampPick').textContent=moodPic?'更换表情图片':'＋ 自选表情图片'
+}
+$('moodText').oninput=()=>{if(!$('moodText').value&&!$('emoji').value&&!moodPic)moodPick('')}
+$('emoji').oninput=()=>{if($('emoji').value){currentMood='';moodPic='';mark('feelingGrid','');stampView()}}
+$('noStamp').onclick=()=>{moodPic='';stampView()}
+$('noMood').onclick=()=>{moodPic='';$('emoji').value='';moodPick('');stampView()}
+$('stampPick').onclick=()=>$('stampFile').click()
+$('addPic').onclick=()=>$('pic').click()
+$('restorePick').onclick=()=>$('restore').click()
+$('stampFile').onchange=async()=>{
+ let f=$('stampFile').files[0];if(!f||busyPic)return
+ busyPic=true;lockPics(true)
+ const url=URL.createObjectURL(f)
+ try{
+ let im=await loadPhoto(url),c=document.createElement('canvas'),r=Math.min(1,220/Math.max(im.width,im.height))
+ c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r))
+ c.getContext('2d').drawImage(im,0,0,c.width,c.height)
+ moodPic=c.toDataURL('image/png');$('emoji').value='';currentMood='';mark('feelingGrid','');stampView()
+ }catch(e){alert(e.message)}finally{URL.revokeObjectURL(url);$('stampFile').value='';busyPic=false;lockPics(false)}
+}
+function lockPics(on){for(let k of ['saveEntry','cancelDiary','pic','stampFile','addPic','stampPick'])$(k).disabled=on}
+function greet(k){
+ const lines=['留一句话，给以后翻到这一页的自己。','今天有没有一件小事，值得你多想一会儿？','写不出一整天，就从一个瞬间开始。','今天听到的哪句话，让你心里暖了一下？','不用写得漂亮，写下真实的感觉就好。','忙了一天，也可以只留下一张照片。','偶尔停一停，看看自己走过的路。']
+ $('hello').textContent=lines[((Math.floor(+dt(k)/D)%lines.length)+lines.length)%lines.length]
+}
+function profile(){
+ $('personal').textContent='记录了 '+library.length+' 天手账　·　完成 '+Object.values(db.tasks).reduce((n,a)=>n+a.filter(x=>x.done).length,0)+' 件事'
+}
+const letters=['给今天的你：有些进步很安静，比如终于做完了那件拖了很久的小事。','给忙碌的你：今天留一点空白吧，不用把每一分钟都填满。','给未来的你：愿你翻到这一页时，还能想起那天的天气。','给此刻的你：去窗边站一会儿，看看今天的天空是什么颜色。']
+let letterIndex=0
+function reveal(){
+ if($('letter').hidden){$('note').textContent=letters[(Math.floor(Date.now()/D)+letterIndex++)%letters.length];$('letter').hidden=false}
+ else $('letter').hidden=true
+}
+$('secret').onclick=reveal
+$('fold').onclick=()=>$('letter').hidden=true
+function surprise(){
+ if(db.options?.cheers===false)return
+ if(![1,3,7,14,30,60,100,365].includes(library.length)||db.lastNote>=library.length)return
+ db.lastNote=library.length;save()
+ toast('第 '+library.length+' 篇手账已收藏。点一下「我的」里的叶子，收一封短笺。')
+}
+
+// Offline XLSX: stored ZIP entries, UTF-8 inline strings, numeric cells.
+function xlsx(rows){
+ const enc=new TextEncoder(),head=[],dir=[]
+ function le(n,len=4){return Uint8Array.from({length:len},(_,i)=>n>>>(8*i)&255)}
+ const u=n=>le(n,2)
+ let offset=0,ds=0
+ function add(path,data){
+ const p=enc.encode(path),b=enc.encode(data)
+ let crc=-1
+ for(let v of b){crc^=v;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ const fields=[u(20),u(0),u(0),u(0),u(33),le(~crc),le(b.length),le(b.length),u(p.length),u(0)]
+ head.push(le(0x04034b50),...fields,p,b)
+ dir.push(le(0x02014b50),u(20),...fields,u(0),u(0),u(0),le(0),le(offset),p)
+ offset+=30+p.length+b.length;ds+=46+p.length
+ }
+ const ns='http://schemas.openxmlformats.org/',rel=ns+'officeDocument/2006/relationships',ss=ns+'spreadsheetml/2006/main'
+ const rels=list=>'<Relationships xmlns="'+ns+'package/2006/relationships">'+list.map(([type,path],i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/'+type+'" Target="'+path+'"/>').join('')+'</Relationships>'
+ const type='application/vnd.openxmlformats-officedocument.spreadsheetml.'
+ add('[Content_Types].xml','<Types xmlns="'+ns+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+[['workbook','sheet.main'],['styles','styles'],['worksheets/sheet1','worksheet']].map(([p,t])=>'<Override PartName="/xl/'+p+'.xml" ContentType="'+type+t+'+xml"/>').join('')+'</Types>')
+ add('_rels/.rels',rels([['officeDocument','xl/workbook.xml']]))
+ add('xl/workbook.xml','<workbook xmlns="'+ss+'" xmlns:r="'+rel+'"><sheets><sheet name="使用统计" sheetId="1" r:id="rId1"/></sheets></workbook>')
+ add('xl/_rels/workbook.xml.rels',rels([['worksheet','worksheets/sheet1.xml'],['styles','styles.xml']]))
+ add('xl/styles.xml','<styleSheet xmlns="'+ss+'"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF14513F"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4">'+[0,0,2,10].map((n,i)=>'<xf numFmtId="'+n+'" fontId="'+(i===1?1:0)+'" fillId="'+(i===1?2:0)+'" borderId="0" xfId="0" applyFill="1" applyFont="1" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>').join('')+'</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>')
+ let data=rows.map((r,i)=>'<row r="'+(i+1)+'" ht="'+(i?21:28)+'" customHeight="1">'+r.map((v,j)=>{
+ const at=String.fromCharCode(65+j)+(i+1)
+ return typeof v==='number'?'<c r="'+at+'" s="'+(j===5?3:j===3||j===4?2:0)+'"><v>'+v+'</v></c>':'<c r="'+at+'" t="inlineStr" s="'+(i?0:1)+'"><is><t>'+v+'</t></is></c>'
+ }).join('')+'</row>').join('')
+ add('xl/worksheets/sheet1.xml','<worksheet xmlns="'+ss+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="9" width="18" customWidth="1"/></cols><sheetData>'+data+'</sheetData><autoFilter ref="A1:I'+rows.length+'"/></worksheet>')
+ return new Blob([...head,...dir,le(0x06054b50),le(0),u(6),u(6),le(ds),le(offset),u(0)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+}
+function reportRows(days){
+ const all={...db.history,[cycle]:db.s},rows=[['日期（北京）','星期','额度（分钟）','已用（分钟）','剩余（分钟）','使用率','休息次数','计划数','已完成数']]
+ for(let k of Object.keys(all).sort()){
+ if(!validDate(k)||k>cycle||days&&k<iso(+dt(cycle)-(days-1)*D))continue
+ let r=all[k],tasks=db.tasks[k]||[]
+ rows.push([k,weekname(k),r.total/M,r.used/M,(r.total-r.used)/M,r.used/r.total,r.breaks??'—',tasks.length,tasks.filter(t=>t.done).length])
+ }
+ return rows
+}
+function exportReport(days){
+ render();downloadBlob(xlsx(reportRows(days)),'FocusLock-使用统计-'+(days?'近'+days+'天':'全部')+'-'+cycle+'.xlsx')
+}
+$('download').onclick=()=>exportReport(range)
+$('export').onclick=()=>exportReport(0)
+
 init(Date.now());render();boot()
 $('go').onclick=()=>{let running=db.s.running;render();if(mode!=="open"){show("stop");return}if(running===db.s.running)render(true)}
-$('download').onclick=()=>{render();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='FocusLock-'+iso(db.s.start)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('rawData').onclick=()=>{render();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='FocusLock-'+iso(db.s.start)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('clear').onclick=()=>{if(confirm('清空新版往期记录？当前周期不受影响。')){db.history={};signature='';render()}}
 setInterval(()=>render(),500)
 function reload(){if(stored&&localStorage.getItem(K)!==stored){init(Date.now());signature=''}render()}
