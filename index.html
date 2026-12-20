@@ -1,375 +1,143 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#193d32">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FocusLock">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<title>FocusLock · 娱乐自律</title>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6ef">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>FocusLock · 娱乐计时</title>
 <style>
-:root{color-scheme:light;--ink:#142c25;--muted:#65776e;--line:#e1e9df;--surface:#fff;--accent:#d5f5a3;--green:#193d32;--soft:#f3f6ef;--shadow:0 12px 34px rgba(25,61,50,.06)}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--soft);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{width:min(100% - 36px,1120px);margin:auto;padding:28px 0 36px}
-header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}
-.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:800;letter-spacing:-.05em}
-.mark{display:grid;place-items:center;width:38px;height:38px;background:var(--green);color:white;border-radius:12px;font-size:18px}
-.header-right{display:flex;align-items:center;gap:10px}
-.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 11px;color:var(--muted);font-size:12px}
-h1,h2,h3,p{margin:0}
-h1{font-size:18px;font-weight:700}
-h2{font-size:18px;letter-spacing:-.025em}
-h3{font-size:14px}
-small,.muted{color:var(--muted)}
-.dashboard{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:18px;align-items:start}
-.card{padding:clamp(20px,3vw,28px);border:1px solid var(--line);border-radius:22px;background:var(--surface);box-shadow:var(--shadow)}
-.timer{background:var(--green);color:#fff;border-color:transparent;box-shadow:0 16px 38px rgba(25,61,50,.13)}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.timer .muted{color:#c9ddd0}
-#clock{font-size:clamp(44px,8vw,72px);line-height:1.12;font-weight:700;letter-spacing:-.075em;font-variant-numeric:tabular-nums;margin:22px 0 8px}
-#status{min-height:1.6em;color:#e4f3db}
-progress{display:block;width:100%;height:10px;margin:19px 0;border:0;border-radius:10px;overflow:hidden;background:#416256;accent-color:var(--accent)}
-progress::-webkit-progress-bar{background:#416256}
-progress::-webkit-progress-value{background:var(--accent);border-radius:10px}
-.progress-caption{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#c9ddd0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-.stats div{background:#26493e;border-radius:13px;padding:12px}
-.stats dt{color:#d5e6da;font-size:12px}
-.stats dd{margin:4px 0 0;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
-#detail{min-height:2em;font-size:13px;color:#dcebe0;margin:10px 0 16px}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid transparent;border-radius:11px;font-weight:650;padding:10px 14px;min-height:42px;transition:transform .15s,opacity .15s}
-button:hover{transform:translateY(-1px)}
-button:disabled{cursor:default;opacity:.55;transform:none}
-.primary{background:var(--accent);color:var(--green);width:100%}
-.secondary{background:transparent;border-color:var(--line);color:var(--ink)}
-.timer .secondary{color:white;border-color:#769388;width:100%;margin-top:9px}
-:focus-visible{outline:3px solid #588e29;outline-offset:3px}
-.timer :focus-visible{outline-color:#dbffb8}
-input,select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#f8faf6;width:100%;min-width:0}
-input[type=checkbox]{width:16px;height:16px;accent-color:#24513d}
-[hidden]{display:none!important}
-.settings-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
-#editNote{color:var(--muted);font-size:13px;margin-bottom:16px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px 12px}
-.fields label{display:grid;gap:6px;font-size:13px}
-fieldset{border:0;padding:0;margin:18px 0}
-legend{font-weight:700;padding:0;margin-bottom:10px}
-#apps{display:flex;flex-wrap:wrap;gap:8px}
-#apps label{display:flex;align-items:center;gap:7px;cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:10px;font-size:13px}
-#apps label:has(:checked){background:#eaf3e1;border-color:#bfd1ab}
-#apps input{margin:0}
-.hint,footer{color:var(--muted);font-size:12px}
-.hint{margin:12px 0}
-#error:not(:empty){margin-bottom:12px;color:#a12f24;font-size:13px}
-.section{margin-top:18px}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.analytics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.metric{padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.metric-label{font-size:12px;color:var(--muted)}
-.metric-value{font-size:23px;font-weight:750;letter-spacing:-.04em;margin-top:5px;font-variant-numeric:tabular-nums}
-.metric-note{font-size:11px;color:var(--muted);margin-top:2px}
-.chart-card{margin-top:14px}
-.chart-wrap{height:210px;position:relative}
-canvas{width:100%;height:100%;display:block}
-.chart-legend{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-top:5px}
-.history-list{display:grid;gap:9px}
-.history-row{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;font-size:13px}
-.history-date{color:var(--muted)}
-.track{height:8px;border-radius:99px;background:#edf1e9;overflow:hidden}
-.track span{display:block;height:100%;border-radius:99px;background:#8dbd69}
-.history-time{font-variant-numeric:tabular-nums;font-weight:650}
-.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;background:#f8faf6;border-radius:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{font-size:12px;min-height:36px;padding:7px 11px}
-footer{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
-@media(max-width:760px){.dashboard{grid-template-columns:1fr;gap:14px}main{max-width:620px}.analytics{grid-template-columns:1fr 1fr}}
-@media(max-width:390px){.fields{grid-template-columns:1fr}.analytics{gap:8px}.metric{padding:12px}.metric-value{font-size:20px}.history-row{grid-template-columns:62px 1fr auto;gap:8px}}
-
-/* Mobile polish */
-.header-right{min-width:0;flex-shrink:0}
-.header-right small{white-space:nowrap;font-size:12px}
-.card,.timer,.stats div,.metric{min-width:0}
-.timer select{background:#f7f9f5;color:var(--ink);border:1px solid #dce5dc;color-scheme:light}
-.timer select option{color:var(--ink);background:#fff}
-#pickGroup{display:grid;gap:7px;margin-top:12px}
-#pickGroup label{display:block;color:#dcebe0!important;font-size:13px}
-.stats{min-width:0}
-.stats div{min-width:0;overflow:hidden}
-.stats dd{font-size:clamp(12px,3.25vw,16px);line-height:1.4;overflow-wrap:anywhere;word-break:normal}
-.progress-caption span,.card-head h1{min-width:0}
-@media(max-width:430px){
-  main{width:calc(100% - 24px);padding:18px 0 28px}
-  header{margin-bottom:16px}
-  .brand{font-size:21px;gap:8px}
-  .mark{width:34px;height:34px}
-  .header-right small{font-size:11px}
-  .card{padding:19px}
-  .timer{border-radius:22px}
-  .card-head{align-items:flex-start}
-  .card-head h1{font-size:17px}
-  #clock{font-size:clamp(42px,12vw,58px);margin:19px 0 7px}
-  .stats{gap:8px;margin:15px 0}
-  .stats div{padding:10px}
-  .stats dt{font-size:11px}
-  .stats dd{font-size:clamp(11px,3.1vw,14px);letter-spacing:-.02em}
-  #detail{font-size:12px;line-height:1.55}
-  #pickGroup select{min-height:46px}
-  #toggle{min-height:48px}
-}
-@media(max-width:360px){
-  .stats{grid-template-columns:1fr}
-  .stats dd{font-size:15px}
-  .card-head{gap:6px}
-  .card-head h1{font-size:16px}
-}
-
-
-/* iPhone form-field layout fix */
-.fields,
-.fields > label,
-.fields input,
-.fields select { min-width: 0; }
-.fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fields > label { width: 100%; }
-.fields input,
-.fields select {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-}
-@media (max-width: 430px) {
-  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
-  .fields > label { font-size: 13px; }
-  .fields > label:nth-child(3),
-  .fields > label:nth-child(4) { grid-column: 1 / -1; }
-  .fields input { min-height: 46px; }
-  .fields input[type="time"] {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-  }
-}
-
+*{box-sizing:border-box}body{margin:auto;background:#f4f6ef;color:#163e33;font:15px/1.6 system-ui,sans-serif;max-width:960px;padding:20px 16px 48px;font-variant-numeric:tabular-nums}
+header,.row,li{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin:4px 0 22px;font-size:21px;letter-spacing:-.7px}i{display:inline-block;background:#123f32;color:#dcffac;border-radius:11px;width:35px;text-align:center;font-style:normal;margin-right:8px}
+small,p,summary{font-size:13px;color:#536f64;letter-spacing:0}article,section{background:white;border-radius:24px;padding:22px;box-shadow:0 4px 20px #1c412609;min-width:0}main{display:grid;gap:16px;grid-template-columns:1.05fr 1fr}article{background:radial-gradient(ellipse at 105% -20%,#437860,transparent 60%),#123e33;color:white;text-align:center}
+article small,article p{color:#d2e6d9}h2{font-size:17px;margin:0}#dial{width:min(228px,95%);aspect-ratio:1;margin:19px auto;border-radius:50%;padding:8px;background:conic-gradient(#d5fa9e var(--pct,100%),#396153 0)}
+#dial div{height:100%;border-radius:50%;background:#143f34;display:grid;place-content:center;gap:5px}
+#clock{font-size:clamp(31px,9vw,39px);line-height:1.2;letter-spacing:-1.6px}
+#status{color:#dbffaa;font-size:14px}button{font:inherit;font-weight:650;border:none;border-radius:14px;background:#eaf2e4;color:#174535;cursor:pointer;padding:10px 15px;min-height:44px}
+#go{width:100%;background:#d5fa9e;font-size:17px;min-height:50px}#go:disabled{background:#d9e7db;cursor:default}
+li{padding:12px 0;border-bottom:1px solid #edf1ec;font-size:14px}ul{padding:0;margin:8px 0}details{margin-top:12px}summary{cursor:pointer;font-weight:bold;padding:6px 0}p{margin:12px 0}
+section+section,main+section{margin-top:16px}#bars{display:flex;gap:6px;justify-content:space-around;margin:20px 0;text-align:center;font-size:12px}#bars div{flex:1;min-width:0}
+em{display:flex;height:90px;align-items:end;background:#f2f6ef;border-radius:7px;margin:6px auto;width:min(32px,100%);overflow:hidden}em span{width:100%;background:#8abb74;border-radius:6px}#bars div:last-child span{background:#21644c}
+#warning{color:#993c24}#warning:empty{display:none}footer{text-align:center;margin:18px 0;color:#547365;font-size:12px}
+@media(max-width:730px){main{grid-template-columns:minmax(0,1fr)}body{max-width:550px;padding:12px 12px 32px}article,section{padding:18px}header{margin-bottom:14px}header small{font-size:12px}}
 </style>
-</head>
-<body>
+<header><b><i>F</i>FocusLock</b><small id="date"></small></header>
+<p id="warning" role="alert"></p>
 <main>
-<header>
-  <div class="brand"><span class="mark" aria-hidden="true">F</span>FocusLock</div>
-  <div class="header-right"><small id="todayLabel"></small></div>
-</header>
-
-<div class="dashboard">
-  <article class="card timer" aria-labelledby="timerTitle">
-    <div class="card-head"><h1 id="timerTitle">本周期剩余额度</h1><span class="muted" id="cycleLabel">每日周期</span></div>
-    <div id="clock">00:00:00</div>
-    <div id="status" role="status" aria-live="polite"></div>
-    <progress id="bar" aria-label="剩余额度比例" max="1" value="1"></progress>
-    <div class="progress-caption"><span>剩余额度</span><span id="percent">100%</span></div>
-    <dl class="stats">
-      <div><dt>已用 / 额度</dt><dd id="usage">—</dd></div>
-      <div><dt>下次恢复</dt><dd id="nextReset">—</dd></div>
-    </dl>
-    <p id="detail"></p>
-    <div id="pickGroup" hidden><label for="pick" class="muted">模拟使用的应用</label><select id="pick"></select></div>
-    <button class="primary" id="toggle" type="button" hidden></button>
-  </article>
-
-  <form class="card" id="timeSettings" tabindex="-1">
-    <div class="settings-header"><h2>自律计划</h2><small id="dayType"></small></div>
-    <p id="editNote" role="status"></p>
-    <div class="fields">
-      <label>工作日额度（分钟）<input id="weekday" type="number" required min="1" max="120" value="30"></label>
-      <label>周末额度（分钟）<input id="weekend" type="number" required min="1" max="120" value="60"></label>
-      <label>每日恢复时间<input id="resetAt" type="time" required value="04:00"></label>
-      <label>连续使用上限（分钟）<input id="limit" type="number" required min="1" max="120" value="20"></label>
-    </div>
-    <p class="hint">每日最多 120 分钟。达到连续使用上限后休息 5 分钟；暂停满 5 分钟也会重置连续计时。</p>
-    <fieldset><legend>共享额度的应用</legend><div id="apps"></div></fieldset>
-    <div id="error" role="alert"></div>
-    <button class="primary" id="savePlan">开启自律计划</button>
-  </form>
-</div>
-
-<section class="section" aria-labelledby="analyticsTitle">
-  <div class="section-title"><h2 id="analyticsTitle">使用情况概览</h2><span class="muted" id="rangeLabel">最近 7 个周期</span></div>
-  <div class="analytics">
-    <article class="metric"><div class="metric-label">今日已使用</div><div class="metric-value" id="todayUsed">0 分</div><div class="metric-note">当前额度周期</div></article>
-    <article class="metric"><div class="metric-label">近 7 天累计</div><div class="metric-value" id="weekUsed">0 分</div><div class="metric-note">按每日恢复时间统计</div></article>
-    <article class="metric"><div class="metric-label">近 7 天日均</div><div class="metric-value" id="dailyAverage">0 分</div><div class="metric-note">包含尚未结束的今天</div></article>
-    <article class="metric"><div class="metric-label">额度守护率</div><div class="metric-value" id="successRate">—</div><div class="metric-note">未耗尽额度的已结束周期占比</div></article>
-  </div>
-  <article class="card chart-card">
-    <div class="section-title"><h2>每日娱乐时间</h2><small>最近 7 个周期 · 分钟</small></div>
-    <div class="chart-wrap"><canvas id="usageChart" role="img" aria-label="最近七个周期的每日娱乐时间柱状图"></canvas></div>
-    <div class="chart-legend"><span>■ 实际使用时间</span><span>柱高为每日累计使用时间</span></div>
-  </article>
-  <article class="card chart-card">
-    <div class="section-title"><h2>最近使用记录</h2><div class="actions"><button class="secondary" id="exportData" type="button">导出记录</button><button class="secondary" id="clearHistory" type="button">清空历史</button></div></div>
-    <div id="historyList" class="history-list"><div class="empty">开启计划后，这里会显示每日记录。</div></div>
-  </article>
-</section>
-
-<footer><span>仅记录本网页中的模拟使用时间；不会自动检测或限制其他 App。</span><div class="actions"><button class="secondary" id="restartDemo" type="button" hidden>重置当前计划</button></div></footer>
-</main>
-
+<article>
+<div class="row"><b id="kind"></b><small id="now"></small></div>
+<div id="dial"><div><small id="label"></small><b id="clock"></b><strong role="status" id="status"></strong></div></div>
+<div class="row"><small id="used"></small><small id="session"></small></div>
+<p id="hint"></p><button id="go" disabled>加载中</button>
+</article>
+<section><h2>自律计划</h2>
+<ul><li>工作日与补班日<b>120 分钟</b></li><li>周末及节假日<b>180 分钟</b></li><li>每日恢复 · 北京时间<b>08:00</b></li><li>夜间停用<b>22:30 – 次日 08:00</b></li><li>连续使用 60 分钟<b>休息 5 分钟</b></li></ul>
+<p>游戏、娱乐、购物共用一份额度。请手动开始和暂停，切换应用无需操作。网页无法识别或拦截其他 App，也不会限制电话和导航。</p>
+<details><summary>关闭网页后怎样计时？</summary><p>重新打开时按经过时间补算，到连续上限、额度用完或夜间开始时停止。休息不扣额度，暂停满 5 分钟清零连续时长。休息结束后需手动继续。</p><p>按北京时间 08:00 所在日期归档。内置中国大陆 2026、2027 年放假和补班安排，其他年份按周一至周五及周末计算。</p></details>
+</section></main>
+<section><div class="row"><h2>近 7 天</h2><small>使用分钟数 · 深绿为当前周期</small></div>
+<div id="bars"></div><div class="row" id="summary"></div>
+<details><summary>每日记录与休息次数</summary><ul id="records"></ul><p>仅统计有记录的周期，含当前周期。横线表示无记录。旧版未记录的休息次数以横线标注。</p>
+<div class="row"><button id="download">导出 JSON</button><button id="clear">清空往期记录</button></div></details></section>
+<footer>FocusLock 3.0　·　本机存储　·　手动计时</footer>
 <script>
-const el=id=>document.getElementById(id),form=el('timeSettings'),key='focuslock.web.v2',historyKey='focuslock.history.v1',minute=60000,rest=5*minute;
-const names=['抖音','淘宝','游戏','小红书','哔哩哔哩','快手','微博'];
-el('apps').innerHTML=names.map((n,i)=>'<label><input type="checkbox" value="'+n+'" '+(i<3?'checked':'')+'>'+n+'</label>').join('');
-const fields=['weekday','weekend','limit','resetAt'],valid=n=>Number.isInteger(n)&&n>=1&&n<=120;
-function period(now,c){
- let d=new Date(now),[h,m]=c.resetAt.split(':').map(Number);d.setHours(h,m,0,0);
- if(+d>now){d.setDate(d.getDate()-1);d.setHours(h,m,0,0)}
- let start=+d,total=minute*([0,6].includes(d.getDay())?c.weekend:c.weekday);
- d.setDate(d.getDate()+1);d.setHours(h,m,0,0);return{start,end:+d,total};
+'use strict'
+const $=id=>document.getElementById(id),M=60000,D=1440*M,H=60*M,R=5*M,K='focuslock.v3'
+const iso=t=>new Date(t).toISOString().slice(0,10),day=t=>Math.floor(t/D)*D
+// 北京时间 08:00 正好是 UTC 零点
+function plan(t){
+ const d=iso(t),y=+d.slice(0,4),n=+d.slice(5).replace('-',''),weekend=[0,6].includes(new Date(t).getUTCDay())
+ const [leave,work]=({
+  2026:[[[101,103],[215,223],[404,406],[501,505],[619,621],[925,927],[1001,1007]],[104,214,228,509,920,1010]],
+  2027:[[[101,103],[205,213],[403,405],[501,505],[609,609],[915,915],[1001,1007]],[131,214,508,926,1009]]
+ })[y]||[[],[]]
+ let name=work.includes(n)?'补班日':leave.some(([a,b])=>a<=n&&n<=b)?'节假日':weekend?'周末':'工作日'
+ return {name,total:['补班日','工作日'].includes(name)?2*H:3*H}
 }
-function fresh(c,now){return{...c,...period(now,c),used:0,session:0,running:false,last:now}}
-function advance(s,now){
- if(now>=s.end)return fresh(s,now);
- if(now<=s.last)return s;
- if(s.running){
-  const delta=Math.min(now-s.last,s.total-s.used,s.limit*minute-s.session);
-  s.used+=delta;s.session+=delta;s.last+=delta;
-  if(s.used>=s.total||s.session>=s.limit*minute)s.running=false;
+const fresh=t=>({start:day(t),used:0,session:0,last:t,running:false,breaks:0,...plan(t)})
+function advance(s,t){
+ let stop=Math.min(t,s.start+870*M)
+ if(s.running&&stop>=s.last){
+  let delta=Math.max(0,Math.min(stop-s.last,H-s.session,s.total-s.used))
+  s.used+=delta;s.session+=delta;s.last+=delta
+  if(s.session>=H)s.breaks++
+  if(s.session>=H||s.used>=s.total||t>=s.start+870*M)s.running=false
  }
- if(!s.running&&now-s.last>=rest)s.session=0;
- return s;
+ if(!s.running&&t-s.last>=R)s.session=0
 }
-function duration(ms){let t=Math.max(0,Math.ceil(ms/1000));return[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,'0')).join(':')}
-function minutes(ms){return Math.round(ms/minute)}
-function formatUsed(ms){const sec=Math.floor(ms/1000);const m=Math.floor(sec/60),s=sec%60;return m?m+'分'+(s?s+'秒':''):(s?s+'秒':'0秒')}
-function dateKey(ts){const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function displayDate(key){const [y,m,d]=key.split('-');return Number(m)+'月'+Number(d)+'日'}
-function readHistory(){try{const h=JSON.parse(localStorage.getItem(historyKey)||'{}');return h&&typeof h==='object'&&!Array.isArray(h)?h:{}}catch{return{}}}
-let state=null,stored,history=readHistory();
+let db,stored
 function save(){
- const data=JSON.stringify(state);
- if(data!==stored)try{localStorage.setItem(key,data);stored=data}catch{el('error').textContent='无法保存，请允许浏览器使用本地存储。'}
+ let raw=JSON.stringify(db)
+ if(raw===stored)return
+ try{localStorage.setItem(K,raw);stored=raw}catch{$('warning').textContent='本地存储不可用，关闭后可能丢失记录。'}
 }
-function saveHistory(){
- try{localStorage.setItem(historyKey,JSON.stringify(history))}catch{el('error').textContent='历史记录保存失败，可能是浏览器存储空间不足。'}
-}
-function recordCurrent(){
- if(!state)return;
- const k=dateKey(state.start),old=history[k]||{};
- history[k]={used:state.used,total:state.total,closed:false,updated:Date.now()};
- saveHistory();
-}
-function configure(){
- for(const f of fields)el(f).value=state[f];
- for(const box of el('apps').querySelectorAll('input'))box.checked=state.apps.includes(box.value);
- el('pick').replaceChildren(...state.apps.map(n=>new Option(n,n)));el('pick').value=state.app;
-}
-const resetFormat=new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-function updateText(id,value){const node=el(id);if(node.textContent!==String(value))node.textContent=value}
-function draw(now=Date.now()){
- if(state){const oldStart=state.start;state=advance(state,now);if(state.start!==oldStart){const k=dateKey(oldStart);if(history[k]){history[k].closed=true;saveHistory()}}recordCurrent();save()}
- const plan=state??period(now,{weekday:valid(+el('weekday').value)?+el('weekday').value:30,weekend:valid(+el('weekend').value)?+el('weekend').value:60,resetAt:el('resetAt').value||'04:00'});
- const used=state?.used??0,remaining=Math.max(0,plan.total-used),exhausted=!!state&&remaining===0;
- const resting=!!state&&!exhausted&&state.session>=state.limit*minute,running=!!state?.running;
- const locked=!!state&&(running||used>0),weekend=[0,6].includes(new Date(plan.start).getDay());
- updateText('timerTitle',state?'本周期剩余额度':'本周期额度预览');updateText('clock',duration(remaining));
- updateText('status',!state?'等待开启计划':exhausted?'额度已用完 · 模拟锁定':resting?'连续使用已达上限 · 休息中':running?'正在模拟使用 '+state.app:'计时已暂停');
- updateText('usage',formatUsed(used)+' / '+plan.total/minute+'分钟');updateText('nextReset',resetFormat.format(plan.end));
- updateText('dayType',weekend?'周末周期':'工作日周期');updateText('cycleLabel',(weekend?'周末':'工作日')+' · '+plan.total/minute+'分钟');
- updateText('detail',!state?'设置额度和应用后，开启你的自律计划。':exhausted?duration(plan.end-now)+' 后恢复额度':resting?'休息剩余 '+duration(Math.max(0,state.last+rest-now)):running?'本次最多还可使用 '+duration(Math.min(remaining,state.limit*minute-state.session))+' · 关闭网页后仍继续计时':'切换应用会沿用本周期的共享额度。');
- el('bar').max=Math.max(1,plan.total);el('bar').value=remaining;updateText('percent',Math.round(remaining/Math.max(1,plan.total)*100)+'%');
- for(const input of form.elements)input.disabled=locked;
- updateText('editNote',locked?'本周期设置已锁定，下次恢复后可在首次使用前调整。':state?'本周期尚未开始使用，可修改设置。':'设置工作日和周末的娱乐时间。');
- updateText('savePlan',locked?'计划已生效':state?'保存本周期设置':'开启自律计划');
- el('restartDemo').hidden=!state;el('pickGroup').hidden=!state;el('pick').disabled=exhausted||resting||running;
- el('toggle').hidden=!state;el('toggle').disabled=exhausted||resting;
- updateText('toggle',exhausted?'本周期已锁定':resting?'休息结束后可继续':running?'暂停使用':'开始模拟使用');
- updateText('todayLabel',new Intl.DateTimeFormat('zh-CN',{month:'long',day:'numeric',weekday:'short'}).format(now));
- renderAnalytics(now,plan,state?.used??0);
-}
-function lastPeriods(now,plan){
- const arr=[];let d=new Date(plan.start);
- for(let i=6;i>=0;i--){let x=new Date(d);x.setDate(x.getDate()-i);const k=dateKey(+x);arr.push({key:k,record:history[k]||null,current:k===dateKey(plan.start)})}
- return arr;
-}
-function renderAnalytics(now,plan,currentUsed){
- const periods=lastPeriods(now,plan);
- const rows=periods.map(p=>({key:p.key,used:p.current?currentUsed:(p.record?.used||0),total:p.current?plan.total:(p.record?.total||0),closed:p.current?false:!!p.record?.closed,has:p.current||!!p.record}));
- const sum=rows.reduce((a,r)=>a+r.used,0),active=rows.filter(r=>r.has);
- const closed=active.filter(r=>r.closed),guarded=closed.filter(r=>r.used<r.total);
- updateText('todayUsed',minutes(currentUsed)+' 分钟');updateText('weekUsed',minutes(sum)+' 分钟');
- updateText('dailyAverage',Math.round(sum/7/minute)+' 分钟');
- updateText('successRate',closed.length?Math.round(guarded.length/closed.length*100)+'%':'—');
- updateText('rangeLabel','最近 7 个额度周期');
- drawChart(rows);
- const list=el('historyList');
- if(!active.length){list.innerHTML='<div class="empty">还没有历史记录。开始模拟使用后，系统会自动记录每天的额度消耗。</div>';return}
- list.innerHTML=rows.slice().reverse().filter(r=>r.has).map(r=>{
-  const pct=r.total?Math.min(100,r.used/r.total*100):0;
-  return '<div class="history-row"><span class="history-date">'+(r.key===dateKey(plan.start)?'今天':displayDate(r.key))+'</span><div class="track" aria-label="使用额度 '+Math.round(pct)+'%"><span style="width:'+pct+'%"></span></div><span class="history-time">'+minutes(r.used)+' / '+minutes(r.total)+' 分</span></div>';
- }).join('');
-}
-function drawChart(rows){
- const canvas=el('usageChart'),rect=canvas.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
- if(!rect.width||!rect.height)return;
- canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);
- const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
- const w=rect.width,h=rect.height,left=34,right=10,top=12,bottom=28,plotH=h-top-bottom,plotW=w-left-right;
- const max=Math.max(30,...rows.map(r=>minutes(r.used)));const step=Math.ceil(max/3/10)*10||10;const ceiling=Math.ceil(max/step)*step;
- ctx.font='11px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#829087';ctx.strokeStyle='#e9eee7';ctx.lineWidth=1;
- for(let v=0;v<=ceiling;v+=step){const y=top+plotH-(v/ceiling)*plotH;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(w-right,y);ctx.stroke();ctx.fillText(String(v),left-8,y)}
- const slot=plotW/7,bw=Math.min(25,slot*.52);
- rows.forEach((r,i)=>{const val=minutes(r.used),bh=(val/ceiling)*plotH,x=left+i*slot+(slot-bw)/2,y=top+plotH-bh;
-  ctx.fillStyle=r.current?'#315f48':'#9fc77f';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,bw,Math.max(2,bh),[5,5,2,2]);else ctx.rect(x,y,bw,Math.max(2,bh));ctx.fill();
-  ctx.fillStyle='#78867e';ctx.textAlign='center';ctx.textBaseline='top';const [m,d]=r.key.slice(5).split('-');ctx.fillText(Number(m)+'/'+Number(d),left+i*slot+slot/2,top+plotH+9);
- });
-}
-el('restartDemo').onclick=()=>{
- if(!state||!confirm('重置当前计划？历史统计记录会保留。'))return;
- try{localStorage.removeItem(key)}catch{el('error').textContent='无法清除浏览器保存的计划。';return}
- state=null;stored=undefined;for(const input of form.elements)input.disabled=false;
- el('error').textContent='';draw();el('timeSettings').scrollIntoView({block:'nearest',behavior:'smooth'});
-};
-form.oninput=()=>{if(!state)draw()};
-form.onsubmit=e=>{
- e.preventDefault();const now=Date.now(),c={weekday:+el('weekday').value,weekend:+el('weekend').value,limit:+el('limit').value,resetAt:el('resetAt').value,apps:Array.from(form.querySelectorAll('#apps input:checked'),b=>b.value)};
- if(![c.weekday,c.weekend,c.limit].every(valid)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(c.resetAt)||!c.apps.length){el('error').textContent='请输入 1 至 120 的整数、有效恢复时间，并至少选择一个应用。';return}
- if(state)state=advance(state,now);
- if(state&&(state.running||state.used>0)){draw(now);return}
- state=fresh(c,now);state.app=c.apps[0];stored=undefined;
- el('error').textContent='';configure();draw();
-};
-el('pick').onchange=()=>{if(!state)return;state.app=el('pick').value;save();draw()};
-el('toggle').onclick=()=>{
- if(!state)return;const now=Date.now(),wasRunning=state.running;state=advance(state,now);
- if(state.used<state.total&&state.session<state.limit*minute){state.running=!wasRunning;state.last=now}
- draw(now);
-};
-el('exportData').onclick=()=>{
- const payload={exportedAt:new Date().toISOString(),currentPlan:state,history};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='FocusLock-自律记录-'+dateKey(Date.now())+'.json';a.click();URL.revokeObjectURL(url);
-};
-el('clearHistory').onclick=()=>{
- if(!confirm('确定清空所有历史统计记录吗？当前计划和当前计时不会被删除。'))return;
- history={};saveHistory();draw();
-};
-window.addEventListener('resize',()=>{if(state)renderAnalytics(Date.now(),period(Date.now(),state),state.used);else draw()});
-try{
- const s=JSON.parse(localStorage.getItem(key));
- if(s){
-  if(![s.weekday,s.weekend,s.limit].every(valid)||!Array.isArray(s.apps)||!s.apps.length||!s.apps.includes(s.app)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(s.resetAt)||![s.start,s.end,s.total,s.used,s.session,s.last].every(Number.isFinite)||s.used<0||s.used>s.total||s.session<0||s.session>s.limit*minute||period(s.start,s).total!==s.total)throw Error();
-  state=s;stored=JSON.stringify(s);configure();
+function init(t){
+ try{
+ let old=JSON.parse(localStorage.getItem(K))
+ if(old?.s&&old.history){db=old;return}
+ let history=JSON.parse(localStorage.getItem('focuslock.history.v1'))||{},v=JSON.parse(localStorage.getItem('focuslock.web.v2')),s=fresh(t)
+ let prior=history[iso(t)]
+ if(prior?.used>0)s.used=Math.min(s.total,prior.used)
+ if(v&&v.start>=day(t)&&v.start<=t){
+ s.used=Math.min(s.total,Math.max(s.used,v.used));s.session=Math.min(H,v.session);s.last=v.last
+ s.running=!!v.running&&v.last<day(t)+870*M&&s.session<H&&s.used<s.total
  }
-}catch{state=null;el('error').textContent='无法读取旧计划，请重新设置。'}
-draw();setInterval(()=>draw(),500);
-if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-window.addEventListener('pageshow',()=>draw());document.addEventListener('visibilitychange',()=>draw());
-</script>
-</body>
-</html>
+ db={s,history}
+ }catch{db={s:fresh(t),history:{}};$('warning').textContent='旧数据无法读取，请先检查浏览器存储。'}
+}
+function sync(t){
+ let s=db.s
+ advance(s,t)
+ if(t>=s.start+D){db.history[iso(s.start)]=s;db.s=fresh(t)}
+ return db.s
+}
+const pad=n=>String(n).padStart(2,'0'),clock=x=>{let a=Math.ceil(x/1000);return [Math.floor(a/3600),Math.floor(a/60)%60,a%60].map(pad).join(':')}
+const mins=x=>x>0&&x<M?'<1':String(Math.floor(x/M))
+let signature=''
+function stats(s){
+ let sig=[s.start,mins(s.used),s.breaks,s.used===s.total].join()
+ if(sig===signature)return
+ signature=sig
+ let all={...db.history,[iso(s.start)]:s},sum=0,count=0,ok=0,ended=0
+ $('bars').replaceChildren()
+ for(let i=6;i>=0;i--){
+ let k=iso(s.start-i*D),a=all[k],item=document.createElement('div')
+ if(a){sum+=a.used;count++;if(i){ended++;if(a.used<a.total)ok++}}
+ item.innerHTML=(a?mins(a.used).replace('<','&lt;'):'—')+'<em><span style="height:'+Math.min(100,(a?.used||0)/(180*M)*100)+'%"></span></em>'+k.slice(5).replace('-','/')
+ $('bars').append(item)
+ }
+ $('summary').innerHTML='<b>累计 '+mins(sum).replace('<','&lt;')+' 分钟</b><small>日均 '+(sum/count/M).toFixed(1)+' 分钟 · 已结束周期未耗尽率 '+(ended?Math.round(100*ok/ended)+'%':'—')+'</small>'
+ $('records').replaceChildren(...Object.keys(all).sort().reverse().map(k=>{
+ let a=all[k],li=document.createElement('li');li.textContent=k+'　'+mins(a.used)+' / '+a.total/M+' 分钟　休息 '+(a.breaks??'—')+' 次';return li
+ }))
+}
+function render(click=false){
+ let t=Date.now(),s=sync(t),end=s.start+870*M,night=t>=end,empty=s.used>=s.total,rest=s.session>=H,back=t<s.last
+ let blocked=night||empty||rest||back
+ if(click&&!blocked){s.running=!s.running;s.last=t}
+ save()
+ let left=s.total-s.used,wait=night||empty?s.start+D-t:rest?s.last+R-t:0
+ let bj=new Date(t+8*H)
+ $('date').textContent=(bj.getUTCMonth()+1)+'月'+bj.getUTCDate()+'日 周'+'日一二三四五六'[bj.getUTCDay()]
+ $('kind').textContent=s.name+' · '+s.total/M+' 分钟'
+ $('now').textContent='北京 '+bj.toISOString().slice(11,16)
+ $('clock').textContent=clock(wait||left)
+ $('label').textContent=night||empty?'距离额度恢复':rest?'休息剩余':'剩余娱乐时间'
+ $('status').textContent=back?'请检查设备时间':night?'夜间停用':empty?'额度已用完':rest?'强制休息':s.running?'正在计时':s.used?'已暂停':'可以开始'
+ $('dial').style.setProperty('--pct',100*(rest&&!night&&!empty?wait/R:left/s.total)+'%')
+ $('used').textContent='已用 '+clock(Math.floor(s.used/1000)*1000)
+ $('session').textContent=blocked?'余额 '+clock(left):'连续 '+clock(Math.floor(s.session/1000)*1000)
+ $('hint').textContent=night||empty?'北京时间 '+iso(s.start+D).slice(5).replace('-','/')+' 08:00 恢复，余额不结转':rest?'休息期间不扣额度，结束后手动继续':s.running?'最多还能连续使用 '+clock(Math.min(left,H-s.session,end-t)):s.session?'再暂停 '+clock(s.last+R-t)+' 可重置连续时长':'开始后，切到后台仍按经过时间累计'
+ $('go').disabled=blocked
+ $('go').textContent=blocked?$('status').textContent:s.running?'暂停计时':s.used?'继续计时':'开始计时'
+ stats(s)
+}
+init(Date.now());render()
+$('go').onclick=()=>{let running=db.s.running;render();if(running===db.s.running)render(true)}
+$('download').onclick=()=>{render();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='FocusLock-'+iso(db.s.start)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('clear').onclick=()=>{if(confirm('清空新版往期记录？当前周期不受影响。')){db.history={};signature='';render()}}
+setInterval(()=>render(),500)
+function reload(){if(stored)init(Date.now());signature='';render()}
+onstorage=e=>{if(e.key===K)reload()}
+onpageshow=reload
+document.onvisibilitychange=()=>{if(!document.hidden)reload()}
+if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{$('warning').textContent='离线缓存未启用。'})
+</script></html>
